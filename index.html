@@ -993,7 +993,7 @@ body.pre #menu h1.mtitle{display:block}
 /* 달무티 1:1: 카드가 많아도 손패 영역이 테이블 높이에 끌려 좁아지지 않게 */
 #mgame #mhand{
   width:min(94vw,1100px);
-  --mw:clamp(30px,calc((100vw - 56px)/18),52px);
+  --mw:clamp(30px,calc((100vw - 56px)/18),56px);
   gap:8px 0;
   padding:10px 8px 8px calc(8px + var(--mw)*.5);
 }
@@ -1139,6 +1139,11 @@ body.ingame #rgame:not(.hide) #rtable{
   /* 가로 폭은 현재 설정을 유지하고, 세로 공간은 기존처럼 남는 높이를 채움 */
   flex:1 1 0!important;
 }
+
+/* 우노 전용: 하단 살색 푸터 제거 및 홈 버튼 잘림 방지 */
+body.ingame:has(#ugame:not(.hide)) footer{display:none!important}
+#ugame:not(.hide){overflow:visible!important}
+#ugame button.homeb{position:fixed!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;z-index:1205!important;margin:0!important}
 </style>
 </head>
 <body class="pre">
@@ -1168,7 +1173,7 @@ body.ingame #rgame:not(.hide) #rtable{
   <button class="gbox gm" onclick="pickGame('dalmuti')"><span class="gi">👑</span><b>음악가 달무티</b><small>음악가 카드를 먼저 다 내요</small></button>
   <button class="gbox gu" onclick="pickGame('uno')"><span class="gi">🃏</span><b>도레미 우노</b><small>같은 색·계이름을 내요</small></button>
   <button class="gbox gv" onclick="pickGame('davinci')"><span class="gi">🔎</span><b>건반 다빈치코드</b><small>상대 카드의 계이름을 맞혀요</small></button>
-  <button class="gbox gr" onclick="pickGame('rummi')"><span class="gi">🎹</span><b>음계 루미큐브</b><small>같은 음·이어진 음으로 줄을 만들어요</small></button>
+  <button class="gbox gr" onclick="pickGame('rummi')"><span class="gi">🎹</span><b>음계 루미큐브</b><small>동일음, 연속된 음 그룹을 만들어요.</small></button>
   </div>
   <div class="joinbox">
     <p>닉네임과 초대 코드를 넣으면 바로 입장해요</p>
