@@ -1144,6 +1144,26 @@ body.ingame #rgame:not(.hide) #rtable{
 body.ingame:has(#ugame:not(.hide)) footer{display:none!important}
 #ugame:not(.hide){overflow:visible!important}
 #ugame button.homeb{position:fixed!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;z-index:1205!important;margin:0!important}
+
+/* 메인 화면: 게임별 선택 배너를 '혼자 연습하기' 버튼 크기에 맞춤 */
+#menu .gwrap .gbox{
+  box-sizing:border-box!important;
+  width:clamp(170px,20%,260px)!important;
+  min-height:0!important;
+  margin:8px 0!important;
+  padding:9px 8px 7px!important;
+  gap:2px!important;
+  border-bottom-width:6px!important;
+}
+#menu .gwrap .gbox .gi{font-size:clamp(30px,5vh,42px)!important;line-height:1!important}
+#menu .gwrap .gbox b{font-size:clamp(16px,2.5vh,21px)!important;line-height:1.15!important}
+#menu .gwrap .gbox small{font-size:clamp(11px,1.7vh,13px)!important;line-height:1.2!important}
+@media(max-width:600px){
+  #menu .gwrap .gbox{width:clamp(160px,43%,220px)!important;padding:8px 7px 6px!important}
+  #menu .gwrap .gbox .gi{font-size:clamp(28px,5vh,38px)!important}
+  #menu .gwrap .gbox b{font-size:clamp(15px,4vw,19px)!important}
+  #menu .gwrap .gbox small{font-size:clamp(10px,2.8vw,12px)!important}
+}
 </style>
 </head>
 <body class="pre">
