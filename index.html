@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>음악 보드게임</title>
+<title>🎵 MUSIC 보드게임 🎵</title>
 <meta name="claude:search" content="음악 수업용 웹 보드게임 모음. 악기 할리갈리, 음악가 달무티, 도레미 우노, 음악 기호 도블, 건반 다빈치코드와 음계 루미큐브(도~높은도 카드로 같은 음 그룹·이어진 음 런 만들기)를 혼자 음악가 봇과 연습하거나 초대코드로 친구와 함께 즐깁니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -370,7 +370,7 @@ body.ingame{padding:6px}
 #vctl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px}
 #vcenter{margin:8px 0}
 #vcenter{position:relative}
-#vcenter .vcinfo{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:clamp(16px,4vw,34px);width:max-content;white-space:nowrap;text-align:center;font-size:clamp(10px,2.6vw,14px);line-height:1.3;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+#vcenter .vcinfo{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:clamp(6px,1.5vw,12px);width:max-content;white-space:nowrap;text-align:center;font-size:clamp(10px,2.6vw,14px);line-height:1.3;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 #vinfo{display:none}
 #vctl #vstop{min-height:0;padding:7px 15px;font-size:15px;margin:2px;border-radius:11px}
 .t3-v #vcenter .vt{--w:calc(var(--vw)*.8)}
@@ -771,14 +771,14 @@ body.ingame #scoreboard{display:block}
   background:rgba(255,255,255,.62);border:2px solid rgba(255,255,255,.85);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 8px 22px rgba(60,50,100,.18)}
 
-/* ===== 게임 튜토리얼 ===== */
-.tut-row{width:calc(100% - 24px);max-width:410px;margin:6px auto 0}
-.tut-btn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:0;margin:0;padding:8px 10px 6px;border:0;border-bottom:4px solid #d19a14;border-radius:12px;
-  background:linear-gradient(160deg,#fff9dc,#ffd96b);color:#5a3b00;font-family:inherit;font-weight:400;line-height:1;white-space:nowrap;cursor:pointer;
-  box-shadow:0 5px 8px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .15s,border-bottom-width .15s}
-.tut-btn:active{transform:translateY(3px);border-bottom-width:2px}
-.tut-btn .bi{font-size:20px;line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
-.tut-btn .bt{font-size:clamp(14px,3.6vw,17px)}
+/* ===== 게임 튜토리얼: 다른 안내 배너와 구분되는 민트색, 컴팩트 크기 ===== */
+.tut-row{width:calc(100% - 24px);max-width:340px;margin:6px auto 0}
+.tut-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:0;margin:0;padding:6px 8px 5px;border:0;border-bottom:3px solid #398c83;border-radius:10px;
+  background:linear-gradient(160deg,#e8f7f5,#a8ded7);color:#174e49;font-family:inherit;font-weight:400;line-height:1;white-space:nowrap;cursor:pointer;
+  box-shadow:0 4px 7px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .15s,border-bottom-width .15s}
+.tut-btn:active{transform:translateY(2px);border-bottom-width:2px}
+.tut-btn .bi{font-size:17px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.tut-btn .bt{font-size:clamp(13px,3.1vw,15px)}
 .tut-ov{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(40,30,70,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .tut-ov[hidden]{display:none}
 .tut-card{position:relative;width:min(100%,520px);max-height:94dvh;overflow:auto;box-sizing:border-box;padding:18px 18px 16px;border-radius:26px;background:#fffdf7;color:#2a2420;
@@ -1150,14 +1150,19 @@ body.ingame #rgame:not(.hide) #rtable{
 }
 
 /* 우노 전용: 하단 살색 푸터 제거 및 홈 버튼 잘림 방지 */
-body.ingame:has(#ugame:not(.hide)) footer{display:none!important}
+body.ingame:has(#ugame:not(.hide)) footer{display:block!important;position:fixed;left:10px;right:auto;bottom:6px;margin:0;font-size:11px;text-align:left;color:#1e3a5f;opacity:.75;pointer-events:none;z-index:5}
 #ugame:not(.hide){overflow:visible!important}
 #ugame button.homeb{position:fixed!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;z-index:1205!important;margin:0!important}
+
+/* 달무티 요청사항: 테이블은 비율을 유지하며 조금 축소, 내 배너는 상대 배너와 동일, 내 손패는 비율 유지하며 소폭 확대 */
+#mgame .t3-m{zoom:.82}
+#mgame .t3-m .mseat-self .hs-tag{font-size:clamp(11px,1.2vw,16px);padding:3px 11px;border-radius:12px}
+#mgame #mhand{--mw:clamp(34px,calc((100vw - 56px)/16.2),64px)}
 </style>
 </head>
 <body class="pre">
 <button id="sndbtn" onclick="sndToggle()" aria-label="소리 끄기">🔊</button>
-<h1>🎵 음악 보드게임</h1>
+<h1>🎵 MUSIC 보드게임 🎵</h1>
 
 <div id="sbStatus" aria-live="polite" hidden></div>
 <div id="scoreboard" aria-live="polite"></div>
@@ -1175,7 +1180,7 @@ body.ingame:has(#ugame:not(.hide)) footer{display:none!important}
   <span class="deco ins" style="right:33%;top:47%;font-size:58px;animation-duration:8s">🎹</span>
   <span class="deco n3d" style="right:8%;top:61%;color:#ff8a4c;--sh:#b8480f;font-size:56px;animation-delay:-4s">♬</span>
   <span class="deco ins" style="right:28%;top:75%;font-size:52px;animation-delay:-2s">🔔</span>
-  <h1 class="mtitle">🎵 음악 보드게임</h1>
+  <h1 class="mtitle">🎵 MUSIC 보드게임 🎵</h1>
   <div class="gwrap">
   <button class="gbox gh" onclick="pickGame('halli')"><span class="gi">🔔</span><b>악기 할리갈리</b><small>같은 악기가 5개면 종을 쳐요</small></button>
   <button class="gbox gd" onclick="pickGame('dobble')"><span class="gi">🎼</span><b>음악 기호 도블</b><small>똑같은 기호 딱 1개를 찾아요</small></button>
@@ -2993,7 +2998,7 @@ function vNew(names,prev){
   var first=-1;for(i=0;i<n;i++)if(PRE[i].length){first=i;break}
   if(first>=0){
     S.setup=true;S.startTurn=S.turn;S.turn=first;S.drawn=PRE[first].shift();S.phase="place";
-    S.msg="🧚 "+names[first]+" 처음 받은 뮤즈 카드를 놓을 자리를 골라요";
+    S.msg="🧚 뮤즈 카드를 놓을 자리를 골라요";
   }
   return S;
 }
@@ -3002,7 +3007,7 @@ function vSetupNext(S){
   S.drawn=null;
   for(i=0;i<n;i++)if(S.pre[i].length){
     S.drawn=S.pre[i].shift();S.turn=i;S.phase="place";
-    S.msg="🧚 "+S.names[i]+" 처음 받은 뮤즈 카드를 놓을 자리를 골라요";return;
+    S.msg="🧚 뮤즈 카드를 놓을 자리를 골라요";return;
   }
   S.setup=false;S.turn=S.startTurn;S.phase="draw";S.msg="🔎 "+S.names[S.turn]+" 먼저 시작해요";
 }
