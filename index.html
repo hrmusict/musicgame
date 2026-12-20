@@ -773,7 +773,7 @@ body.ingame #scoreboard{display:block}
 
 /* ===== 게임 튜토리얼: 다른 안내 배너와 구분되는 민트색, 컴팩트 크기 ===== */
 .tut-row{width:calc(100% - 24px);max-width:340px;margin:6px auto 0}
-.tut-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:0;margin:0;padding:6px 8px 5px;border:0;border-bottom:3px solid #398c83;border-radius:10px;
+.tut-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:50px;min-height:50px;box-sizing:border-box;margin:0;padding:6px 8px 5px;border:0;border-bottom:3px solid #398c83;border-radius:10px;
   background:linear-gradient(160deg,#e8f7f5,#a8ded7);color:#174e49;font-family:inherit;font-weight:400;line-height:1;white-space:nowrap;cursor:pointer;
   box-shadow:0 4px 7px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .15s,border-bottom-width .15s}
 .tut-btn:active{transform:translateY(2px);border-bottom-width:2px}
@@ -1030,6 +1030,8 @@ body:has(#rgame:not(.hide)) #rmsg{display:none!important}
 #rgame #rtable .rt b{font-size:17px}
 #rgame #rtable .rt b.lg{font-size:11px}
 #rgame #rtable .rt small{font-size:10px}
+/* 루미큐브 내 손패: 아래에는 모양 없이 번호만 카드 색상으로 작게 표시 */
+#rgame #rrack .rt.rackTile small{font-size:9px;color:var(--tc);font-weight:700;line-height:1}
 
 /* 달무티: 내 손패는 조금 확대하고, 테이블 중앙의 기준 카드는 조금 축소 */
 #mgame #mhand{
@@ -1158,6 +1160,11 @@ body.ingame:has(#ugame:not(.hide)) footer{display:block!important;position:fixed
 #mgame .t3-m{zoom:.82}
 #mgame .t3-m .mseat-self .hs-tag{font-size:clamp(11px,1.2vw,16px);padding:3px 11px;border-radius:12px}
 #mgame #mhand{--mw:clamp(34px,calc((100vw - 56px)/16.2),64px)}
+
+/* 우노: 좌우 플레이어 이름표를 의자 바깥쪽(뒤편)으로 이동 */
+.t3-u .hseat.side-l .hs-tag{left:auto!important;right:calc(100% + 10px)!important;top:50%!important;transform:translateY(-50%) rotateX(calc(var(--tilt,42deg)*-1))!important;z-index:0}
+.t3-u .hseat.side-r .hs-tag{right:auto!important;left:calc(100% + 10px)!important;top:50%!important;transform:translateY(-50%) rotateX(calc(var(--tilt,42deg)*-1))!important;z-index:0}
+.t3-u .hseat.side-l .hchair,.t3-u .hseat.side-r .hchair{position:relative;z-index:1}
 </style>
 </head>
 <body class="pre">
@@ -1201,7 +1208,7 @@ body.ingame:has(#ugame:not(.hide)) footer{display:block!important;position:fixed
 <div id="modes" class="scr stage hide menu">
   <div class="mpanel">
   <h2 id="gtitle"></h2>
-  <div class="tut-row"><button id="tutBtn" class="tut-btn" type="button" onclick="openTutorial()"><span class="bi">🎓</span><span class="bt">게임 튜토리얼</span></button></div>
+  <div class="tut-row"><button id="tutBtn" class="tut-btn" type="button" onclick="openTutorial()"><span class="bi">🎵</span><span class="bt">게임 튜토리얼</span></button></div>
   <div class="banner-row">
     <button id="rulesBtn" class="banner-btn" type="button" aria-expanded="false" onclick="toggleBanner('rules')"><span class="bi">📖</span><span class="bt">게임 규칙 보기</span></button>
     <button id="soundBtn" class="banner-btn" type="button" aria-expanded="false" onclick="toggleBanner('sound')"><span class="bi">⚙️</span><span class="bt">게임 사운드 설정</span></button>
@@ -1686,7 +1693,7 @@ function panel(S,i,big,fresh){
   var u=S.up[i],lab="";
   if(big&&u.length){var c=u[u.length-1];lab='<div class="lbl">'+INS[Math.floor(c/10)].n+" "+(c%10)+"개</div>"}
   var won=fresh&&S.ev&&S.ev.t==="ring"&&S.ev.ok&&S.ev.seat===i;
-  return '<div class="pl'+(S.turn===i&&!S.over?" turn":"")+(has(S,i)?"":" out")+(big?" big":"")+(won?" won":"")+'"><b>'+esc(S.names[i])+(big?" (나)":"")+"</b> · "+cnt(S,i)+"장"+starTxt(S,i)+'<div class="pstk">'+stackDeck(S.deck[i].length)+stackUp(S,i,fresh)+"</div>"+lab+"</div>";
+  return '<div class="pl'+(S.turn===i&&!S.over&&S.phase!=="place"?" turn":"")+(has(S,i)?"":" out")+(big?" big":"")+(won?" won":"")+'"><b>'+esc(S.names[i])+(big?" (나)":"")+"</b> · "+cnt(S,i)+"장"+starTxt(S,i)+'<div class="pstk">'+stackDeck(S.deck[i].length)+stackUp(S,i,fresh)+"</div>"+lab+"</div>";
 }
 var T3CH='';
 function t3pos(n){return n===2?[[50,16]]:n===3?[[28,16],[72,16]]:n===4?[[15,62],[50,16],[85,62]]:[[15,62],[35,16],[65,16],[85,62]]}
@@ -2624,7 +2631,7 @@ function mRender(){
   function mFan(c,side){var k=Math.min(c,12),b="";for(var j=0;j<k;j++)b+='<span class="ub"></span>';return '<div class="ufan mfan-side-'+(side||"top")+'">'+b+"</div>"}
   mOth.forEach(function(i,k){var out=!mHas(S,i);
     mh+=t3seat((S.turn===i&&!S.over?" turn":"")+(out?" out":""),mP[k][0],mP[k][1],"<b>"+esc(S.names[i])+ttl(i)+"</b><small>"+(out?"🎉 "+(S.order.indexOf(i)+1)+"등":mCount(S,i)+"장")+starTxt(S,i)+"</small>",out?"":mFan(mCount(S,i),mP[k][1]<30?"top":mP[k][0]<50?"left":"right"))});
-  mh+=t3seat((S.turn===mySeat&&!S.over?" turn":"")+" mseat-self",50,108,"<b>"+esc(S.names[mySeat])+" (나)</b><small>"+(mHas(S,mySeat)?mCount(S,mySeat)+"장":"🎉 탈출")+starTxt(S,mySeat)+"</small>","");
+  mh+=t3seat((S.turn===mySeat&&!S.over&&S.phase!=="place"?" turn":"")+" mseat-self",50,108,"<b>"+esc(S.names[mySeat])+" (나)</b><small>"+(mHas(S,mySeat)?mCount(S,mySeat)+"장":"🎉 탈출")+starTxt(S,mySeat)+"</small>","");
   var c="",cen;
   if(L){for(i=0;i<L.n;i++)c+=mCard(i<L.n-L.jk?L.r:13);
     cen='<div class="mrow">'+c+"</div>"}
@@ -3068,7 +3075,7 @@ function vApply(S,seat,type,sym){
   }else if(type==="place"){
     var p=sym.pos;
     if(ph!=="place"||typeof p!=="number"||p<0||p>h.length||p!==Math.floor(p))return false;
-    vInsert(h,S.drawn,p);S.msg="🧚 "+nm+" 뮤즈 카드를 놓았어요";S.ev={t:"place",seat:seat};
+    vInsert(h,S.drawn,p);S.msg="카드가 손패에 추가됐어요";S.ev={t:"place"};
     if(S.setup){var pm=S.msg;vSetupNext(S);S.msg=pm+" · "+S.msg}
     else done=true;
   }else if(type==="own"){
@@ -3389,10 +3396,10 @@ function rNextRound(){var S=cur;rD=null;cur=rNew(S.names,S);if(mode==="host"){ro
 /* ---- 화면 ---- */
 function rTone(id){var c=sCtx();if(!SND.on||!c||c.state!=="running"||rJ(id))return;tn(mf(60+rV(id)),c.currentTime+.01,.35,"triangle",.4,SND.sfxG)}
 function rJingle(a){var c=sCtx();if(!SND.on||!c||c.state!=="running")return;a.forEach(function(v,i){tn(mf(60+v),c.currentTime+.25+i*.09,.3,"triangle",.3,SND.sfxG)})}
-function rTile(id,cls,jv){
-  if(rJ(id))return '<div class="rt rj'+cls+'" data-id="'+id+'"><b>🧚</b><small>'+(jv!=null?"="+RN[jv]:"뮤즈")+'</small></div>';
+function rTile(id,cls,jv,hand){
+  if(rJ(id))return '<div class="rt rj'+(hand?' rackTile':'')+cls+'" data-id="'+id+'"><b>🧚</b><small>'+(jv!=null?"="+RN[jv]:"뮤즈")+'</small></div>';
   var c=rC(id),v=rV(id);
-  return '<div class="rt c'+c+cls+'" data-id="'+id+'"><b'+(v===12?' class="lg"':'')+'>'+RN[v]+'</b><small>'+RSH[c]+(v+1)+'</small></div>';
+  return '<div class="rt c'+c+(hand?' rackTile':'')+cls+'" data-id="'+id+'"><b'+(v===12?' class="lg"':'')+'>'+RN[v]+'</b><small>'+(hand?(v+1):RSH[c]+(v+1))+'</small></div>';
 }
 function rDraft(S){return{seq:S.seq,sets:S.table.map(function(s){return s.slice()}),rack:S.rack[mySeat].slice(),orig:S.rack[mySeat].slice(),sel:{}}}
 function rMove(dst){
@@ -3436,7 +3443,7 @@ function rRender(){
   var rk=rD.rack.slice().sort(function(a,b){
     var ka=rJ(a)?999:rSortM?rV(a)*4+rC(a):rC(a)*13+rV(a),kb=rJ(b)?999:rSortM?rV(b)*4+rC(b):rC(b)*13+rV(b);return ka-kb;
   });
-  $("rrack").innerHTML=rk.map(function(id){return rTile(id,rD.sel[id]?" sel":"")}).join("")||'<p class="lbl">패가 비었어요!</p>';
+  $("rrack").innerHTML=rk.map(function(id){return rTile(id,rD.sel[id]?" sel":"",null,true)}).join("")||'<p class="lbl">패가 비었어요!</p>';
   var ck=mine?rCheck(S,mySeat,rD.sets):{ok:false},sel=Object.keys(rD.sel).length;
   ["rnew","rback","rreset","rsort"].forEach(function(id){$(id).disabled=!mine&&id!=="rsort"});
   $("rnew").disabled=!mine||!sel;$("rback").disabled=!mine||!sel;
