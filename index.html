@@ -1675,6 +1675,73 @@ body:has(#spgame:not(.hide)) #sbStatus:not([hidden]){display:block!important;box
   #spgame .sp-bank-confirm{width:92%!important}
 }
 
+
+/* 뮤직 스플렌더: 한 화면에 맞추는 최종 압축 배치 */
+#spgame.sp-layout:not(.hide){height:calc(100dvh - 78px)!important;min-height:0!important;overflow:hidden!important;padding:6px 8px 4px!important;gap:3px!important}
+#spgame .sp-board{grid-template-columns:clamp(150px,15vw,190px) minmax(0,1fr) clamp(260px,27vw,340px)!important;gap:7px!important;min-height:0!important}
+#spgame .sp-bank{margin-top:0!important;padding:7px 6px!important;align-self:stretch!important;justify-content:flex-start!important}
+#spgame .sp-bank h3{font-size:12px!important;margin:0 0 6px!important}
+#spgame .sp-bankcards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 4px!important}
+#spgame .sp-bank-token{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:5px!important;width:100%!important;min-width:0!important;white-space:nowrap!important}
+#spgame .sp-bank-token .sp-token-face{width:34px!important;height:34px!important;flex:0 0 34px!important;font-size:16px!important;border-width:2px!important}
+#spgame .sp-bank-token strong{font-size:11px!important;line-height:1!important}
+#spgame .sp-bank-token small{display:none!important}
+#spgame .sp-bank-confirm{width:88%!important;min-height:0!important;margin:8px auto 0!important;padding:4px 5px!important;font-size:10px!important;line-height:1.1!important;border-radius:8px!important}
+#spgame .sp-bank-pickhint,#spgame .sp-bank-hint{display:none!important}
+#spgame .sp-center{gap:3px!important;min-height:0!important}
+#spgame .sp-noble-area{padding:4px 6px!important}
+#spgame .sp-noble-area h3{font-size:10px!important;margin:0 0 3px!important}
+#spgame .sp-nobles{gap:5px!important}
+#spgame .sp-noble{min-height:0!important;height:88px!important;padding:3px!important;gap:2px!important}
+#spgame .sp-noble-img{width:42px!important;height:39px!important}
+#spgame .sp-noble strong{font-size:10px!important}
+#spgame .sp-noble .sp-cost{margin-top:0!important;gap:2px!important}
+#spgame .sp-noble .sp-cost span{font-size:8px!important;padding:0 2px!important}
+#spgame .sp-market{gap:3px!important;min-height:0!important}
+#spgame .sp-tier-wrap{min-height:0!important;flex:1 1 0!important}
+#spgame .sp-tier{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:2px 4px!important;min-height:0!important}
+#spgame .sp-card{width:100%!important;max-width:108px!important;max-height:138px!important;min-height:0!important;height:100%!important;aspect-ratio:.72!important;padding:5px!important;border-radius:10px!important}
+#spgame .sp-card .sp-cardtop{font-size:11px!important}
+#spgame .sp-card .sp-pt{font-size:13px!important}
+#spgame .sp-card .sp-bonus{width:20px!important;height:20px!important;font-size:11px!important}
+#spgame .sp-card .sp-cost{font-size:9px!important;gap:2px!important}
+#spgame .sp-card .sp-cost span{padding:1px 2px!important}
+#spgame .sp-card .sp-cost i{width:7px!important;height:7px!important}
+#spgame .sp-side{gap:5px!important;min-height:0!important}
+#spgame .sp-me{padding:8px!important;overflow:auto!important}
+#spgame .sp-me h3{font-size:12px!important;margin-bottom:4px!important}
+#spgame .sp-my-score{margin:0 0 4px!important;gap:1px!important;font-size:10px!important}
+#spgame .sp-my-score strong{font-size:16px!important}
+#spgame .sp-my-tokenrow{gap:4px!important}
+#spgame .sp-my-token .sp-token{width:26px!important;height:26px!important;font-size:12px!important}
+#spgame .sp-my-token-face{width:29px!important;height:29px!important}
+#spgame .sp-my-token-face .sp-token{width:26px!important;height:26px!important}
+#spgame .sp-my-token{font-size:10px!important}
+#spgame .sp-fixed-hint{font-size:8px!important}
+#spgame .sp-reserved-title{margin-top:5px!important;font-size:10px!important}
+#spgame #spreserved{min-height:0!important;gap:3px!important}
+#spgame #spreserved .sp-card{width:48px!important;height:55px!important;min-height:55px!important;max-height:55px!important;padding:2px!important}
+#spgame .sp-players{padding:6px!important;gap:4px!important;overflow:hidden!important}
+#spgame .sp-players h3{font-size:11px!important;margin:0 0 2px!important}
+#spgame .sp-player{padding:4px 6px!important}
+#spgame .sp-player-name b{font-size:10px!important}
+#spgame .sp-player-name strong{font-size:10px!important}
+#spgame .sp-player-meta{font-size:8px!important}
+#spgame .sp-player-tokens{display:flex!important;justify-content:space-between!important;gap:3px!important;margin-top:3px!important}
+#spgame .sp-player-tokens span{display:flex!important;align-items:center!important;gap:2px!important;font-size:8px!important;color:#604b3a!important}
+#spgame .sp-player-tokens i{width:13px!important;height:13px!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-style:normal!important;color:#fff!important;font-size:8px!important;line-height:1!important}
+@media(max-width:800px){
+ #spgame.sp-layout:not(.hide){height:auto!important;min-height:calc(100dvh - 78px)!important;overflow:visible!important}
+ #spgame .sp-board{grid-template-columns:110px minmax(0,1fr)!important;grid-template-rows:auto auto!important}
+ #spgame .sp-bank{grid-column:1!important;grid-row:1!important;margin-top:0!important}
+ #spgame .sp-bankcards{grid-template-columns:1fr!important}
+ #spgame .sp-bank-token .sp-token-face{width:28px!important;height:28px!important;flex-basis:28px!important;font-size:13px!important}
+ #spgame .sp-bank-token strong{font-size:10px!important}
+ #spgame .sp-center{grid-column:2!important;grid-row:1!important}
+ #spgame .sp-tier{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #spgame .sp-card{max-width:100px!important;max-height:125px!important}
+ #spgame .sp-side{grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:1fr 1fr!important}
+}
 </style>
 </head>
 <body class="pre">
@@ -4224,11 +4291,11 @@ function spCostHTML(card){return card.cost.map(function(n,i){return n?'<span><i 
 function spCardHTML(card,t,k,src){var can=spCanPay(cur,mySeat,card),cls=card.lv===1?'t2':card.lv===2?'t3':'',disabled=!can||cur.turn!==mySeat;return '<div class="sp-card '+cls+' sp-card-click '+(disabled?'cannot-buy':'')+'" '+(disabled?'':'onclick="spBuy(&quot;'+src+'&quot;,'+t+','+k+')"')+'><div class="sp-cardtop"><span class="sp-pt">'+(card.pts?'★ '+card.pts:'')+'</span><span class="sp-bonus" style="background:'+SP_COLORS[card.bonus]+'">'+SP_ICONS[card.bonus]+'</span></div><div class="sp-cost">'+spCostHTML(card)+'</div></div>'}
 function spRender(){var S=cur;if(!S)return;var p=S.players[mySeat],mine=S.turn===mySeat&&!S.over;$("spmsg").textContent=S.msg||"";S.wins=S.players.map(function(x){return x.points});$("spnobles").innerHTML=S.nobles.map(function(n){return '<div class="sp-noble"><b class="sp-noble-pts">★ '+n.pts+'</b><img class="sp-noble-img" src="'+SP_NOBLE_IMAGES[(n.id||0)%SP_NOBLE_IMAGES.length]+'" alt="음악가 초상화"><strong>'+esc(n.name)+'</strong><div class="sp-cost">'+n.req.map(function(v,i){return v?'<span><i style="background:'+SP_COLORS[i]+'"> </i>'+v+'</span>':''}).join("")+'</div></div>'}).join("");$("spmarket").innerHTML=[2,1,0].map(function(t){var row=S.market[t];return '<section class="sp-tier-wrap"><div class="sp-tier">'+row.map(function(c,k){return spCardHTML(c,t,k,"market")}).join("")+'</div></section>'}).join("");
  var sel=S.selected||[];
- $("spbank").innerHTML='<div class="sp-bankcards">'+S.bank.map(function(n,i){var muse=i===5,icon=muse?'🧚':SP_ICONS[i],name=muse?'뮤즈':SP_NAMES[i],disabled=muse||!mine||p.mustReturn>0||n<=0,pick=sel.filter(function(v){return v===i}).length;return '<button class="sp-bank-token '+(pick?'selected':'')+'" data-pick="'+(pick>1?'×'+pick:'✓')+'" '+(disabled?'disabled':'onclick="spBankTap('+i+')"')+' title="'+(muse?'예약할 때 얻는 뮤즈 토큰':name+' 토큰 선택')+'"><span class="sp-token-face" style="background:'+(muse?'#d5a72c':SP_COLORS[i])+'">'+icon+'</span><strong>'+n+'</strong><small>'+name+'</small></button>'}).join('')+'</div><button class="sp-bank-confirm" onclick="spConfirmTake()" '+(spSelectionReady()? '' : 'disabled')+'>✓ 선택한 토큰 확정</button><div class="sp-bank-pickhint">'+(sel.length?'선택 '+sel.length+'개 · 다시 누르면 선택 취소':'토큰을 고른 뒤 확정하세요')+'</div>';
+ $("spbank").innerHTML='<div class="sp-bankcards">'+S.bank.map(function(n,i){var muse=i===5,icon=muse?'🧚':SP_ICONS[i],name=muse?'뮤즈':SP_NAMES[i],disabled=muse||!mine||p.mustReturn>0||n<=0,pick=sel.filter(function(v){return v===i}).length;return '<button class="sp-bank-token '+(pick?'selected':'')+'" data-pick="'+(pick>1?'×'+pick:'✓')+'" '+(disabled?'disabled':'onclick="spBankTap('+i+')"')+' title="'+(muse?'예약할 때 얻는 뮤즈 토큰':name+' 토큰 선택')+'"><span class="sp-token-face" style="background:'+(muse?'#d5a72c':SP_COLORS[i])+'">'+icon+'</span><strong>'+name+' '+n+'</strong></button>'}).join('')+'</div><button class="sp-bank-confirm" onclick="spConfirmTake()" '+(spSelectionReady()? '' : 'disabled')+'>✓ 선택 확정</button>';
  $("sptokens").innerHTML='<div class="sp-my-score"><strong>★ '+p.points+'점</strong><span>보유 토큰 '+spTotal(p)+'개</span><span>찜한 카드 '+p.reserved.length+'장</span></div><div class="sp-my-tokenrow">'+p.tokens.map(function(n,i){return '<div class="sp-my-token"><span class="sp-my-token-face"><span class="sp-token" style="background:'+(i===5?'#d5a72c':SP_COLORS[i])+'">'+(i===5?'🧚':SP_ICONS[i])+'</span>'+(i<5&&p.bonus[i]>0?'<b class="sp-fixed-token">'+p.bonus[i]+'</b>':'')+'</span><b>'+n+'</b></div>'}).join('')+'</div><small class="sp-fixed-hint">네모 숫자 = 카드로 얻은 고정 토큰</small>';
  $("spreserved").innerHTML=p.reserved.map(function(c,k){return spCardHTML(c,0,k,"reserved")}).join('');
  $("spcontrols").innerHTML='';
- $("spplayers").innerHTML='<h3>👥 플레이어 현황</h3>'+S.players.map(function(q,i){return i===mySeat?'':'<div class="sp-player '+(S.turn===i&&!S.over?'active':'')+'"><div class="sp-player-name"><b>🎼 '+esc(q.name)+'</b><strong>★ '+q.points+'점</strong></div><div class="sp-player-meta"><span>카드 '+q.cards.length+'장</span><span>고정 토큰 '+q.bonus.reduce(function(a,b){return a+b},0)+'개</span></div></div>'}).join('');
+ $("spplayers").innerHTML='<h3>👥 플레이어 현황</h3>'+S.players.map(function(q,i){return i===mySeat?'':'<div class="sp-player '+(S.turn===i&&!S.over?'active':'')+'"><div class="sp-player-name"><b>🎼 '+esc(q.name)+'</b><strong>★ '+q.points+'점</strong></div><div class="sp-player-meta"><span>카드 '+q.cards.length+'장</span><span>고정 토큰 '+q.bonus.reduce(function(a,b){return a+b},0)+'개</span></div><div class="sp-player-tokens">'+q.tokens.map(function(v,k){return '<span><i style="background:'+(k===5?'#d5a72c':SP_COLORS[k])+'">'+(k===5?'🧚':SP_ICONS[k])+'</i>'+v+'</span>'}).join('')+'</div></div>'}).join('');
  if(S.over){$("spcontrols").innerHTML='<div class="sp-status">'+S.msg+'</div><button onclick="location.reload()">처음으로</button>';$("spcontrols").style.display='block'}else{$("spcontrols").style.display='none'}}
 function spBankTap(i){spToggle(i)}
 function spSelectionReady(){if(!cur||cur.turn!==mySeat||cur.players[mySeat].mustReturn)return false;var a=cur.selected||[],types=cur.bank.slice(0,5).filter(function(v){return v>0}).length,need=Math.min(3,types);if(a.length===2&&a[0]===a[1])return cur.bank[a[0]]>=4;if(a.length!==need||new Set(a).size!==a.length)return false;return a.every(function(v){return v>=0&&v<5&&cur.bank[v]>0})}
