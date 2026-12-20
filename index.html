@@ -1807,6 +1807,47 @@ body:has(#spgame:not(.hide)) #scoreboard{
   #spgame .sp-player-fixed i{width:13px!important;height:13px!important;min-width:13px!important;font-size:8px!important;}
 }
 
+
+
+/* 뮤직 스플렌더: 토큰 은행 라벨 세로 배치, 상태/오른쪽 패널 폭 조정 */
+body:has(#spgame:not(.hide)) #sbStatus{
+  width:150px!important;max-width:150px!important;box-sizing:border-box!important;
+}
+#spgame .sp-board{
+  grid-template-columns:clamp(150px,15vw,190px) minmax(0,1fr) clamp(235px,24vw,310px)!important;
+}
+#spgame .sp-bankcards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 6px!important;}
+#spgame .sp-bank-token{
+  flex-direction:column!important;justify-content:center!important;align-items:center!important;
+  gap:3px!important;white-space:normal!important;text-align:center!important;
+}
+#spgame .sp-bank-token strong{
+  display:block!important;font-size:10px!important;line-height:1.1!important;
+  white-space:nowrap!important;text-align:center!important;
+}
+#spgame .sp-bank-token .sp-token-face{margin:0 auto!important;}
+/* 3단계 카드의 다섯 색상 요구량을 한 줄에 표시 */
+#spgame .sp-card.t3 .sp-cost{
+  display:flex!important;flex-wrap:nowrap!important;white-space:nowrap!important;
+  gap:1px!important;justify-content:center!important;align-items:center!important;
+}
+#spgame .sp-card.t3 .sp-cost span{
+  flex:0 0 auto!important;gap:1px!important;padding:1px 2px!important;
+  font-size:8px!important;border-radius:5px!important;
+}
+#spgame .sp-card.t3 .sp-cost i{width:6px!important;height:6px!important;flex:0 0 6px!important;}
+#spgame .sp-card.t3{max-width:122px!important;}
+@media(max-width:800px){
+  body:has(#spgame:not(.hide)) #sbStatus{width:150px!important;max-width:150px!important;}
+  #spgame .sp-board{grid-template-columns:110px minmax(0,1fr)!important;}
+  #spgame .sp-bankcards{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  #spgame .sp-bank-token .sp-token-face{width:28px!important;height:28px!important;flex-basis:28px!important;}
+  #spgame .sp-bank-token strong{font-size:9px!important;}
+  #spgame .sp-card.t3 .sp-cost{gap:0!important;}
+  #spgame .sp-card.t3 .sp-cost span{font-size:7px!important;padding:1px!important;}
+  #spgame .sp-card.t3 .sp-cost i{width:5px!important;height:5px!important;flex-basis:5px!important;}
+}
+
 </style>
 </head>
 <body class="pre">
@@ -2027,7 +2068,7 @@ body:has(#spgame:not(.hide)) #scoreboard{
   <div id="spmsg" style="display:none" aria-live="polite"></div>
   <div class="sp-board">
     <aside class="sp-bank sp-panel">
-      <h3>🎼 음악 재료 은행</h3>
+      <h3>🎼 음악 재료 토큰</h3>
       <div id="spbank"></div>
       <p class="sp-bank-hint">서로 다른 토큰 3개 또는 같은 토큰 2개를 눌러 가져와요.</p>
     </aside>
