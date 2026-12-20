@@ -4721,5 +4721,88 @@ function startSpBots(){var names=[myName()].concat(botNames(nBots));cur=spNew(na
 </script>
 <div id="uround" class="uround hide"></div>
 <button id="ovHome" type="button" class="alt homeb" onclick="location.reload()">🏠 홈으로</button>
+
+<style id="sp-splendor-final-spacing-fix">
+/* 찜하기 버튼: 카드의 정중앙, 얇고 가볍게 */
+#spgame .sp-card-inline-reserve{
+  left:50%!important;
+  top:50%!important;
+  bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  padding:3px 8px!important;
+  min-height:0!important;
+  line-height:1.25!important;
+  border:1px solid #fff2d4!important;
+  border-radius:6px!important;
+  box-shadow:0 1px 3px #54351f44!important;
+  font-size:10px!important;
+  font-weight:700!important;
+}
+/* 찜한 카드: 찜한 악보 영역의 가로·세로 중앙 */
+#spgame #spreserved{
+  justify-content:center!important;
+  align-items:center!important;
+  min-height:clamp(125px,17vh,145px)!important;
+  padding:5px 3px!important;
+  box-sizing:border-box!important;
+}
+#spgame #spreserved .sp-card{
+  align-self:center!important;
+  margin:0 auto!important;
+}
+/* 각 단계의 4장 카드를 한 덩어리로 모아 음악 거장 카드처럼 촘촘히 배치 */
+#spgame .sp-tier{
+  display:grid!important;
+  grid-template-columns:repeat(4, minmax(0,112px))!important;
+  justify-content:center!important;
+  justify-items:stretch!important;
+  align-items:center!important;
+  column-gap:3px!important;
+  row-gap:3px!important;
+  width:100%!important;
+  padding:2px!important;
+  box-sizing:border-box!important;
+}
+#spgame .sp-tier .sp-card{
+  width:100%!important;
+  max-width:112px!important;
+  min-width:0!important;
+  justify-self:center!important;
+}
+@media(max-width:800px){
+  #spgame .sp-tier{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    column-gap:3px!important;
+  }
+}
+
+/* 우노 좌우 의자: 달무티 참고 이미지와 같은 세로형 등받이 + 오른쪽 보조 막대 */
+.t3-u .hseat.side-l .hchair,
+.t3-u .hseat.side-r .hchair{
+  width:calc(var(--chh)*.68)!important;
+  height:var(--chh)!important;
+  border-radius:40%!important;
+  box-sizing:border-box!important;
+  transform:none!important;
+}
+.t3-u .hseat.side-l .hchair::after,
+.t3-u .hseat.side-r .hchair::after{
+  content:""!important;
+  position:absolute!important;
+  top:8%!important;
+  bottom:8%!important;
+  left:calc(100% + 3px)!important;
+  right:auto!important;
+  width:var(--chb)!important;
+  height:auto!important;
+  border:3px solid #2b2a55!important;
+  border-radius:6px!important;
+  background:inherit!important;
+  filter:brightness(.82)!important;
+  box-sizing:border-box!important;
+}
+
+</style>
+
 </body>
 </html>
