@@ -1189,18 +1189,33 @@ body.ingame:has(#ugame:not(.hide)) footer{display:block!important;position:fixed
   margin:0;
   line-height:1;
 }
-/* 공통 게임 튜토리얼 배너: 아이콘과 제목을 가로·세로 정중앙에 배치 */
+/* 공통 게임 튜토리얼 배너: 아래 규칙/사운드 배너와 같은 가로 정렬, 전체 묶음 정중앙 */
 .tut-btn{
+  display:flex!important;
+  flex-direction:row!important;
   align-items:center!important;
   justify-content:center!important;
-  padding:0 8px!important;
+  gap:6px!important;
+  text-align:center!important;
+  padding:8px 10px!important;
+  line-height:1.15!important;
+}
+.tut-btn .bi{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
   line-height:1!important;
 }
-.tut-btn .bi,
 .tut-btn .bt{
-  display:flex;
-  align-items:center;
-  line-height:1.15;
+  display:inline-flex!important;
+  flex:0 1 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  line-height:1.15!important;
+  text-align:center!important;
 }
 
 
@@ -1235,6 +1250,131 @@ body.ingame:has(#ugame:not(.hide)) footer{display:block!important;position:fixed
 #spgame .sp-reserved .sp-card{min-height:70px;width:105px;font-size:11px}
 #spgame .sp-status{color:#8a4c26;font-weight:900}
 @media(max-width:700px){#spgame{padding:8px 6px}#spgame .sp-tier{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}#spgame .sp-card{min-height:112px;padding:6px}#spgame .sp-lower{grid-template-columns:1fr}#spgame .sp-token{width:36px;height:36px}#spgame .sp-head{font-size:15px}}
+
+
+
+/* 뮤직 스플렌더: 가로 화면 한 화면 배치 */
+@media (min-width: 900px) and (max-height: 1000px) {
+  #spgame:not(.hide) {
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: 5px 10px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  #spgame .sp-head {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    min-height: 34px;
+    font-size: 15px;
+    border-radius: 13px;
+  }
+  #spgame .sp-nobles {
+    flex: 0 0 auto;
+    margin: 0 auto;
+    gap: 6px;
+    max-width: none;
+  }
+  #spgame .sp-noble {
+    min-width: 105px;
+    padding: 4px 8px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  #spgame .sp-market {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-width: none;
+    width: 100%;
+    gap: 4px;
+    overflow: hidden;
+  }
+  #spgame .sp-tier-wrap {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  #spgame .sp-tier-wrap > b {
+    flex: 0 0 auto;
+    margin: 0 0 2px 4px;
+    font-size: 11px;
+    line-height: 1.1;
+  }
+  #spgame .sp-tier {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 4px 6px;
+  }
+  #spgame .sp-card {
+    height: 100%;
+    min-height: 0;
+    padding: 5px;
+    border-radius: 9px;
+    gap: 2px;
+  }
+  #spgame .sp-card .sp-cardtop { font-size: 12px; }
+  #spgame .sp-pt { font-size: 15px; }
+  #spgame .sp-bonus { width: 22px; height: 22px; font-size: 12px; }
+  #spgame .sp-cost { gap: 2px; font-size: 10px; }
+  #spgame .sp-cost span { gap: 2px; padding: 1px 3px; }
+  #spgame .sp-cost i { width: 8px; height: 8px; }
+  #spgame .sp-cardbtns { gap: 3px; margin-top: 2px; }
+  #spgame .sp-cardbtns button { padding: 3px 4px; font-size: 10px; }
+  #spgame .sp-lower {
+    flex: 0 0 auto;
+    grid-template-columns: minmax(250px, .85fr) minmax(400px, 1.15fr);
+    gap: 7px;
+    max-width: none;
+    width: 100%;
+    margin: 0 auto;
+  }
+  #spgame .sp-bank, #spgame .sp-me {
+    padding: 5px 8px;
+    border-radius: 11px;
+  }
+  #spgame h3 { margin: 0 0 4px; font-size: 13px; }
+  #spgame .sp-tokenrow { gap: 5px; }
+  #spgame .sp-token { width: 30px; height: 30px; font-size: 14px; }
+  #spgame .sp-token small { font-size: 9px; }
+  #spgame .sp-note { margin-top: 3px; font-size: 10px; line-height: 1.2; }
+  #spgame .sp-actions { gap: 3px; margin-top: 4px; }
+  #spgame .sp-actions button { padding: 4px 6px; font-size: 10px; }
+  #spgame .sp-reserved { gap: 4px; margin-top: 3px; }
+  #spgame .sp-reserved .sp-card { min-height: 44px; height: auto; width: 82px; padding: 4px; font-size: 9px; }
+  #spgame .sp-players {
+    flex: 0 0 auto;
+    max-width: none;
+    width: 100%;
+    margin: 0 auto;
+    gap: 5px;
+  }
+  #spgame .sp-player {
+    min-width: 0;
+    max-width: none;
+    padding: 4px 7px;
+    font-size: 10px;
+    border-radius: 9px;
+  }
+  #spgame .sp-player b { font-size: 11px; }
+  #spgame .sp-player .sp-mini { gap: 2px; margin-top: 2px; }
+  #spgame .sp-chip { padding: 1px 3px; font-size: 9px; }
+  #spgame .homeb { flex: 0 0 auto; align-self: flex-end; margin: 0; padding: 4px 10px; font-size: 11px; }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  #spgame:not(.hide) { gap: 3px; padding: 3px 8px 4px; }
+  #spgame .sp-noble { padding: 2px 6px; min-width: 92px; }
+  #spgame .sp-tier { gap: 4px; padding: 3px 4px; }
+  #spgame .sp-card { padding: 3px; }
+  #spgame .sp-lower { gap: 4px; }
+  #spgame .sp-bank, #spgame .sp-me { padding: 3px 6px; }
+  #spgame .sp-token { width: 26px; height: 26px; }
+}
 
 </style>
 </head>
