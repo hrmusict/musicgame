@@ -1650,6 +1650,31 @@ body:has(#spgame:not(.hide)) #sbStatus:not([hidden]){display:block!important;box
  #spgame .sp-noble-img{width:48px;height:48px}
 }
 
+
+/* 뮤직 스플렌더: 현황 패널 확장 및 단계 표시 제거 */
+#spgame .sp-board{
+  grid-template-columns:clamp(138px,15vw,190px) minmax(0,1fr) clamp(245px,26vw,330px)!important;
+  gap:8px!important;
+}
+#spgame .sp-side{gap:6px!important;min-height:0!important}
+#spgame .sp-me{flex:1 1 auto!important;min-height:0!important;padding:12px!important}
+#spgame .sp-players{flex:0 0 auto!important;gap:4px!important;padding:7px 8px!important;height:auto!important;min-height:0!important;overflow:visible!important}
+#spgame .sp-players h3{margin:0 0 4px!important;line-height:1.15!important}
+#spgame .sp-player{padding:5px 7px!important;margin:0!important;border-radius:9px!important}
+#spgame .sp-player-meta{margin-top:2px!important}
+#spgame .sp-tier-title{display:none!important}
+#spgame .sp-tier-wrap{gap:0!important}
+#spgame .sp-bank-confirm{width:88%!important;align-self:center!important;margin-top:6px!important;padding:6px 4px!important;font-size:11px!important;line-height:1.15!important;border-radius:9px!important}
+#spgame .sp-bank-pickhint{font-size:9px!important;margin-top:3px!important;min-height:0!important}
+#spgame .sp-bank-hint{font-size:9px!important;line-height:1.25!important}
+@media(max-width:800px){
+  #spgame .sp-board{grid-template-columns:90px minmax(0,1fr)!important;grid-template-rows:auto auto!important}
+  #spgame .sp-side{grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important;gap:6px!important}
+  #spgame .sp-me{min-height:100%!important}
+  #spgame .sp-players{height:auto!important;min-height:0!important;align-self:start!important}
+  #spgame .sp-bank-confirm{width:92%!important}
+}
+
 </style>
 </head>
 <body class="pre">
@@ -1867,6 +1892,7 @@ body:has(#spgame:not(.hide)) #sbStatus:not([hidden]){display:block!important;box
 </div>
 
 <div id="spgame" class="scr stage hide sp-layout">
+  <div id="spmsg" style="display:none" aria-live="polite"></div>
   <div class="sp-board">
     <aside class="sp-bank sp-panel">
       <h3>🎼 음악 재료 은행</h3>
@@ -4196,7 +4222,7 @@ function spApply(S,seat,type,seq,sym){if(!S||S.over||seat!==S.turn||seq!==S.seq)
  return false}
 function spCostHTML(card){return card.cost.map(function(n,i){return n?'<span><i style="background:'+SP_COLORS[i]+'"> </i>'+n+'</span>':''}).join("")||'<span>무료</span>'}
 function spCardHTML(card,t,k,src){var can=spCanPay(cur,mySeat,card),cls=card.lv===1?'t2':card.lv===2?'t3':'',disabled=!can||cur.turn!==mySeat;return '<div class="sp-card '+cls+' sp-card-click '+(disabled?'cannot-buy':'')+'" '+(disabled?'':'onclick="spBuy(&quot;'+src+'&quot;,'+t+','+k+')"')+'><div class="sp-cardtop"><span class="sp-pt">'+(card.pts?'★ '+card.pts:'')+'</span><span class="sp-bonus" style="background:'+SP_COLORS[card.bonus]+'">'+SP_ICONS[card.bonus]+'</span></div><div class="sp-cost">'+spCostHTML(card)+'</div></div>'}
-function spRender(){var S=cur;if(!S)return;var p=S.players[mySeat],mine=S.turn===mySeat&&!S.over;S.wins=S.players.map(function(x){return x.points});$("spnobles").innerHTML=S.nobles.map(function(n){return '<div class="sp-noble"><b class="sp-noble-pts">★ '+n.pts+'</b><img class="sp-noble-img" src="'+SP_NOBLE_IMAGES[(n.id||0)%SP_NOBLE_IMAGES.length]+'" alt="음악가 초상화"><strong>'+esc(n.name)+'</strong><div class="sp-cost">'+n.req.map(function(v,i){return v?'<span><i style="background:'+SP_COLORS[i]+'"> </i>'+v+'</span>':''}).join("")+'</div></div>'}).join("");$("spmarket").innerHTML=[2,1,0].map(function(t){var row=S.market[t];return '<section class="sp-tier-wrap"><b class="sp-tier-title">'+["1단계 · 연습곡","2단계 · 협주곡","3단계 · 교향곡"][t]+'</b><div class="sp-tier">'+row.map(function(c,k){return spCardHTML(c,t,k,"market")}).join("")+'</div></section>'}).join("");
+function spRender(){var S=cur;if(!S)return;var p=S.players[mySeat],mine=S.turn===mySeat&&!S.over;$("spmsg").textContent=S.msg||"";S.wins=S.players.map(function(x){return x.points});$("spnobles").innerHTML=S.nobles.map(function(n){return '<div class="sp-noble"><b class="sp-noble-pts">★ '+n.pts+'</b><img class="sp-noble-img" src="'+SP_NOBLE_IMAGES[(n.id||0)%SP_NOBLE_IMAGES.length]+'" alt="음악가 초상화"><strong>'+esc(n.name)+'</strong><div class="sp-cost">'+n.req.map(function(v,i){return v?'<span><i style="background:'+SP_COLORS[i]+'"> </i>'+v+'</span>':''}).join("")+'</div></div>'}).join("");$("spmarket").innerHTML=[2,1,0].map(function(t){var row=S.market[t];return '<section class="sp-tier-wrap"><div class="sp-tier">'+row.map(function(c,k){return spCardHTML(c,t,k,"market")}).join("")+'</div></section>'}).join("");
  var sel=S.selected||[];
  $("spbank").innerHTML='<div class="sp-bankcards">'+S.bank.map(function(n,i){var muse=i===5,icon=muse?'🧚':SP_ICONS[i],name=muse?'뮤즈':SP_NAMES[i],disabled=muse||!mine||p.mustReturn>0||n<=0,pick=sel.filter(function(v){return v===i}).length;return '<button class="sp-bank-token '+(pick?'selected':'')+'" data-pick="'+(pick>1?'×'+pick:'✓')+'" '+(disabled?'disabled':'onclick="spBankTap('+i+')"')+' title="'+(muse?'예약할 때 얻는 뮤즈 토큰':name+' 토큰 선택')+'"><span class="sp-token-face" style="background:'+(muse?'#d5a72c':SP_COLORS[i])+'">'+icon+'</span><strong>'+n+'</strong><small>'+name+'</small></button>'}).join('')+'</div><button class="sp-bank-confirm" onclick="spConfirmTake()" '+(spSelectionReady()? '' : 'disabled')+'>✓ 선택한 토큰 확정</button><div class="sp-bank-pickhint">'+(sel.length?'선택 '+sel.length+'개 · 다시 누르면 선택 취소':'토큰을 고른 뒤 확정하세요')+'</div>';
  $("sptokens").innerHTML='<div class="sp-my-score"><strong>★ '+p.points+'점</strong><span>보유 토큰 '+spTotal(p)+'개</span><span>찜한 카드 '+p.reserved.length+'장</span></div><div class="sp-my-tokenrow">'+p.tokens.map(function(n,i){return '<div class="sp-my-token"><span class="sp-my-token-face"><span class="sp-token" style="background:'+(i===5?'#d5a72c':SP_COLORS[i])+'">'+(i===5?'🧚':SP_ICONS[i])+'</span>'+(i<5&&p.bonus[i]>0?'<b class="sp-fixed-token">'+p.bonus[i]+'</b>':'')+'</span><b>'+n+'</b></div>'}).join('')+'</div><small class="sp-fixed-hint">네모 숫자 = 카드로 얻은 고정 토큰</small>';
