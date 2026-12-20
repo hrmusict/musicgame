@@ -5612,3 +5612,178 @@ body:has(#spgame:not(.hide)) #scoreboard{
 }
 </style>
 
+<style id="splendor-sidepanels-restore-shape-and-center">
+/* 오른쪽 정보 영역만 보정: 플레이어 배너 전체 둥근 모서리, 내 현황과 같은 중앙축 */
+body:has(#spgame:not(.hide)) #spgame .sp-side{
+  position:fixed!important;
+  right:12px!important;
+  left:auto!important;
+  top:auto!important;
+  bottom:66px!important;
+  width:clamp(245px,26vw,290px)!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:calc(100dvh - 104px)!important;
+  height:auto!important;
+  display:flex!important;
+  flex-direction:column-reverse!important;
+  align-items:stretch!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  padding:0!important;
+  margin:0!important;
+  overflow-y:auto!important;
+  overflow-x:visible!important;
+  box-sizing:border-box!important;
+  z-index:1100!important;
+}
+body:has(#spgame:not(.hide)) #spgame .sp-side .sp-players{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  align-self:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+  border-radius:15px!important;
+  clip-path:none!important;
+  margin:0!important;
+}
+body:has(#spgame:not(.hide)) #spgame .sp-side .sp-player{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  border-radius:12px!important;
+}
+body:has(#spgame:not(.hide)) #spgame .sp-side .sp-me{
+  align-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+  border-radius:18px!important;
+  margin:0!important;
+}
+body:has(#spgame:not(.hide)) #spgame #spreserved{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  min-height:34px!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body:has(#spgame:not(.hide)) #spgame button.homeb{
+  position:fixed!important;
+  right:12px!important;
+  bottom:12px!important;
+  z-index:1101!important;
+}
+@media(max-width:800px){
+  body:has(#spgame:not(.hide)) #spgame .sp-side{
+    right:8px!important;
+    bottom:58px!important;
+    width:min(270px,43vw)!important;
+    max-height:calc(100dvh - 90px)!important;
+    gap:6px!important;
+  }
+  body:has(#spgame:not(.hide)) #spgame .sp-side .sp-panel{
+    padding:8px!important;
+    border-radius:14px!important;
+  }
+  body:has(#spgame:not(.hide)) #spgame button.homeb{
+    right:8px!important;
+    bottom:8px!important;
+  }
+}
+@media(max-width:560px){
+  body:has(#spgame:not(.hide)) #spgame .sp-side{
+    width:min(220px,46vw)!important;
+    max-height:calc(100dvh - 86px)!important;
+  }
+}
+</style>
+
+<style id="splendor-round-badge-hard-visible">
+/* 스플렌더에서만 라운드 배너를 독립 고정해 다른 CSS의 display 규칙에 가려지지 않게 함 */
+body.ingame:has(#spgame:not(.hide)) #sbStatus,
+body:has(#spgame:not(.hide)) #sbStatus{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:fixed!important;
+  left:12px!important;
+  top:12px!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:max-content!important;
+  height:auto!important;
+  min-height:0!important;
+  max-width:min(240px,52vw)!important;
+  overflow:visible!important;
+  z-index:2147483000!important;
+  pointer-events:none!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+body:has(#spgame:not(.hide)) #sbStatus .rdb{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  width:max-content!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 0 5px 0!important;
+  padding:5px 12px!important;
+  border:1.5px solid #ddc69e!important;
+  border-radius:999px!important;
+  background:#fff8e9!important;
+  color:#62482f!important;
+  box-shadow:0 2px 6px rgba(90,65,35,.16)!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+  clip-path:none!important;
+}
+body:has(#spgame:not(.hide)) #sbStatus .bpart{
+  display:block!important;
+  visibility:visible!important;
+  position:relative!important;
+  width:max-content!important;
+  max-width:min(220px,50vw)!important;
+  box-sizing:border-box!important;
+  margin:0 0 5px 0!important;
+  padding:5px 9px!important;
+  border:1.5px solid #e0c99f!important;
+  border-radius:12px!important;
+  background:#fff4df!important;
+  color:#493522!important;
+  box-shadow:0 2px 6px rgba(90,65,35,.14)!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+}
+@media(max-width:600px){
+ body:has(#spgame:not(.hide)) #sbStatus{left:7px!important;top:7px!important}
+ body:has(#spgame:not(.hide)) #sbStatus .rdb{font-size:11px!important;padding:4px 9px!important}
+ body:has(#spgame:not(.hide)) #sbStatus .bpart{font-size:11px!important;padding:4px 7px!important}
+}
+</style>
+
