@@ -4751,7 +4751,7 @@ function spRender(){var S=cur;if(!S)return;var p=S.players[mySeat],mine=S.turn==
 if(spSelectedCard){var arr=spSelectedCard.src==='reserved'?p.reserved:S.market[spSelectedCard.t],sc=arr&&arr[spSelectedCard.k];if(!sc||sc.id!==spSelectedCard.id||!mine)spSelectedCard=null;}setMsg("spmsg",fullMsg(S));rBoxRender(S);$("spnobles").innerHTML=S.nobles.map(function(n){return '<div class="sp-noble"><b class="sp-noble-pts">★ '+n.pts+'</b><img class="sp-noble-img" src="'+SP_NOBLE_IMAGES[(n.id||0)%SP_NOBLE_IMAGES.length]+'" alt="음악가 초상화"><strong>'+esc(n.name)+'</strong><div class="sp-cost">'+n.req.map(function(v,i){return v?'<span><i style="background:'+SP_COLORS[i]+'"> </i>'+v+'</span>':''}).join("")+'</div></div>'}).join("");$("spmarket").innerHTML=[2,1,0].map(function(t){var row=S.market[t];return '<section class="sp-tier-wrap"><div class="sp-tier">'+row.map(function(c,k){return spCardHTML(c,t,k,"market")}).join("")+'</div></section>'}).join("");
  var sel=S.selected||[];
  $("spbank").innerHTML='<div class="sp-bankcards">'+S.bank.map(function(n,i){var muse=i===5,icon=muse?'🧚':SP_ICONS[i],name=muse?'뮤즈':SP_NAMES[i],disabled=muse||!mine||p.mustReturn>0||n<=0,pick=sel.filter(function(v){return v===i}).length;return '<button class="sp-bank-token '+(pick?'selected':'')+'" data-pick="'+(pick>1?'×'+pick:'✓')+'" '+(disabled?'disabled':'onclick="spBankTap('+i+')"')+' title="'+(muse?'예약할 때 얻는 뮤즈 토큰':name+' 토큰 선택')+'"><span class="sp-token-face" style="background:'+(muse?'#d5a72c':SP_COLORS[i])+'">'+icon+'</span><strong>'+name+' '+n+'</strong></button>'}).join('')+'</div><button class="sp-bank-confirm" onclick="spConfirmTake()" '+(spSelectionReady()? '' : 'disabled')+'>✓ 선택 확정</button>';
- $("sptokens").innerHTML='<div class="sp-my-score"><strong>★ '+p.points+'점</strong><div class="sp-my-counts"><span>보유 재료 '+spTotal(p)+'개</span><span>찜한 악보 '+p.reserved.length+'장</span></div></div><div class="sp-my-tokenrow">'+p.tokens.map(function(n,i){return '<div class="sp-my-token"><span class="sp-my-token-face"><span class="sp-token" style="background:'+(i===5?'#d5a72c':SP_COLORS[i])+'">'+(i===5?'🧚':SP_ICONS[i])+'</span>'+(i<5&&p.bonus[i]>0?'<b class="sp-fixed-token">'+p.bonus[i]+'</b>':'')+'</span><b>'+n+'</b></div>'}).join('')+'</div><small class="sp-fixed-hint">네모 숫자 = 카드로 얻은 고정 토큰</small>';
+ $("sptokens").innerHTML='<div class="sp-my-score"><strong>★ '+p.points+'점</strong><div class="sp-my-counts"><span>보유 재료 '+spTotal(p)+'개</span><span>찜한 악보 '+p.reserved.length+'장</span></div></div><div class="sp-my-tokenrow">'+p.tokens.map(function(n,i){return '<div class="sp-my-token"><span class="sp-my-token-face"><span class="sp-token" style="background:'+(i===5?'#d5a72c':SP_COLORS[i])+'">'+(i===5?'🧚':SP_ICONS[i])+'</span>'+(i<5&&p.bonus[i]>0?'<i class="sp-my-fixed" style="background:'+SP_COLORS[i]+'">'+p.bonus[i]+'</i>':'')+'</span><b>'+n+'</b></div>'}).join('')+'</div><small class="sp-fixed-hint">네모 숫자 = 카드로 얻은 고정 토큰</small>';
  $("spreserved").innerHTML=p.reserved.map(function(c,k){return spCardHTML(c,0,k,"reserved")}).join('');
  var panel='';
   $("spcontrols").innerHTML=panel;
@@ -5228,6 +5228,20 @@ html body:has(#spgame:not(.hide)) #sbStatus:not([hidden]) .rdb{
 html body:has(#spgame:not(.hide)) #sbStatus:not([hidden]) .bpart{
   border:1.5px solid #e0c99f!important;background:#fff4df!important;
 }
+</style>
+<style id="splendor-fixed-square-noble-square">
+/* 내 현황: 고정 토큰을 다른 플레이어처럼 색깔 네모로, 동그라미 토큰 옆에 따로 표시 */
+html body #spgame .sp-my-token-face{position:relative!important;display:inline-flex!important;overflow:visible!important}
+html body #spgame .sp-my-token-face .sp-my-fixed{
+  position:absolute!important;left:100%!important;top:50%!important;transform:translateY(-50%)!important;margin-left:4px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:17px!important;height:17px!important;padding:0 2px!important;box-sizing:border-box!important;
+  border:1px solid rgba(70,50,30,.35)!important;border-radius:4px!important;
+  color:#fff!important;font-size:11px!important;font-style:normal!important;font-weight:900!important;line-height:1!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.35)!important;
+}
+/* 음악 거장 카드: 요구하는 것이 카드이므로 동그라미 → 네모 */
+html body #spgame .sp-nobles .sp-noble .sp-cost i{border-radius:3px!important}
 </style>
 </body>
 </html>
