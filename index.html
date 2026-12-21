@@ -3248,8 +3248,8 @@ var BGT={
  dalmuti:["👑","🏰","🛡️","⚔️","💰","💎","📜","🦁"],
  uno:["🃏","🌈","🎨","❤️","💛","💚","💙","✨"],
  davinci:["🎹","🎵","🎶","🎼","🧚","🎻","🔐","🎷"],
- rummi:["🎹","🎵","🧚","🎶","🎼","♯","♪","🎻"],
- splendor:["🎼","🎹","🎻","🎺","✨","🎶","🎵","🎼"]
+ rummi:["도","레","미","🧚","파","솔","라","시"],
+ splendor:["📜","🥁","🎼","🎹","🎵","🎻","🧚","👑"]
 };
 function setBgDeco(g){
   var L=(BGT[g]||BGT.halli),X=[4,86,18,74,6,88,22,78],Y=[6,12,34,42,60,68,82,90];
@@ -3258,7 +3258,7 @@ function setBgDeco(g){
     [].slice.call(el.querySelectorAll(".gdeco")).forEach(function(d){d.remove()});
     L.slice().reverse().forEach(function(e,k){var i=L.length-1-k;
       var sp=document.createElement("span");
-      sp.className="deco gdeco";sp.textContent=e;sp.setAttribute("aria-hidden","true");
+      sp.className="deco gdeco"+(g==="rummi"&&e!=="🧚"?" rtile t"+(i%4):"");sp.textContent=e;sp.setAttribute("aria-hidden","true");
       sp.style.left=X[i]+"%";sp.style.top=Y[i]+"%";
       sp.style.animationDuration=(5+(i%4))+"s";sp.style.animationDelay="-"+(i*1.3)+"s";
       el.insertBefore(sp,el.firstChild);
@@ -5533,6 +5533,11 @@ html body #spgame .sp-side .sp-me{flex:0 0 auto!important;height:auto!important;
   window.addEventListener("resize",narrow);
 })();
 </script>
+<style id="rummi-bg-tiles">
+/* 루미큐브 배경: 계이름 타일 */
+.deco.gdeco.rtile{width:48px;height:62px;display:flex;align-items:center;justify-content:center;font-size:27px!important;font-weight:900;background:#fffaf0;border:2px solid #dcc9a3;border-radius:10px;box-shadow:0 5px 0 #c9b286;text-shadow:none}
+.deco.gdeco.rtile.t0{color:#d8433b}.deco.gdeco.rtile.t1{color:#2f73c9}.deco.gdeco.rtile.t2{color:#2f9460}.deco.gdeco.rtile.t3{color:#33333d}
+</style>
 </body>
 </html>
 
