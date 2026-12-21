@@ -1935,17 +1935,8 @@ body:has(#spgame:not(.hide)) #sbStatus{
 #spgame:not(.hide){background-color:#f3e4d2!important;background-image:linear-gradient(145deg,#f7ecdf 0%,#e8d4bd 48%,#d9c0a2 100%)!important;background-repeat:no-repeat!important;background-size:cover!important;}
 
 
-/* 요청 반영: 우노 규칙 배너의 각 규칙을 한 줄로 표시 */
-#grules.uno-rules{
-  width:calc(100% - 24px)!important;
-  max-width:none!important;
-  box-sizing:border-box!important;
-  padding:12px 16px!important;
-  font-size:clamp(11px,1.55vw,18px)!important;
-  line-height:1.5!important;
-  white-space:nowrap!important;
-  overflow-x:auto!important;
-}
+/* 우노·스플렌더 규칙 배너: 크기는 공통 #grules 설정을 따르고 단어 단위로 줄바꿈 */
+#grules.uno-rules,#grules.sp-rules{word-break:keep-all;overflow-wrap:anywhere}
 
 /* 뮤직 스플렌더: 3단계 카드의 비용 토큰을 다른 단계와 같은 하단 위치에 정렬 */
 #spgame .sp-card{justify-content:space-between!important;}
@@ -2012,7 +2003,6 @@ body:has(#spgame:not(.hide)) #sbStatus{
 
 /* 좁은 화면에서도 플레이어 이름 중앙 정렬 유지 */
 @media(max-width:800px){
-  #grules.uno-rules{font-size:clamp(10px,2.5vw,15px)!important;padding:10px 12px!important;}
   #spgame .sp-player-name b{font-size:10px!important;}
 }
 
@@ -2176,8 +2166,23 @@ body:has(#spgame:not(.hide)) #sbStatus{
   background:radial-gradient(ellipse at 50% 30%,var(--s1),var(--s2) 85%)!important;
 }
 </style>
+<style id="rulebtn-css">
+#rulebtn{position:fixed;right:56px;top:10px;z-index:9999;width:38px;height:38px;min-height:0;margin:0;padding:0;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.5);color:#fff;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:.85}
+#rulepop{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#rulebtn[hidden],#rulepop[hidden]{display:none}
+#rulepop .rp-box{position:relative;width:100%;max-width:780px;max-height:100%;display:flex;flex-direction:column}
+#rulepop-body{min-height:0;overflow:auto;box-sizing:border-box;margin-bottom:8px;padding:16px 20px;text-align:left;line-height:1.75;font-size:clamp(15px,2.6vh,21px);color:#2a2420;background:rgba(255,255,255,.94);border:3px solid var(--fr,#8fc3ea);border-radius:18px;box-shadow:0 4px 0 var(--fr,#8fc3ea),0 8px 16px rgba(40,50,70,.18);word-break:keep-all;overflow-wrap:anywhere}
+#rulepop .rp-x{align-self:flex-end;width:auto;min-height:0;margin:0 0 8px;padding:6px 14px;font-size:15px}
+#rulepop-body svg{width:1.3em;height:1.3em;vertical-align:-.3em}
+/* 좌우 여백 줄이기: 상자 폭을 가장 긴 문장에 맞춤 */
+html body #rulepop .rp-box{width:fit-content;max-width:min(780px,100%)}
+html body #grules{width:fit-content!important;max-width:min(780px,100%)!important;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important}
+html body #rulepop-body,html body #grules{padding-left:16px!important;padding-right:16px!important;word-break:keep-all;overflow-wrap:anywhere}
+</style>
 </head>
 <body class="pre">
+<button id="rulebtn" type="button" onclick="ruleOpen()" aria-label="게임 규칙 보기" hidden>📖</button>
+<div id="rulepop" hidden onclick="if(event.target===this)ruleClose()"><div class="rp-box" role="dialog" aria-modal="true" aria-label="게임 규칙"><button type="button" class="rp-x" onclick="ruleClose()">✕ 닫기</button><div id="rulepop-body"></div></div></div>
 <button id="sndbtn" onclick="sndToggle()" aria-label="소리 끄기">🔊</button>
 <h1>🎵 MUSIC 보드게임 🎵</h1>
 
@@ -2397,7 +2402,7 @@ body:has(#spgame:not(.hide)) #sbStatus{
   <div class="sp-board">
     <div id="spleftcol" class="sp-leftcol"></div>
     <aside class="sp-bank sp-panel">
-      <h3>🎼 음악 재료 토큰</h3>
+      <h3>🎼 음악 재료 은행</h3>
       <div id="spbank"></div>
       <p class="sp-bank-hint">서로 다른 토큰 3개 또는 같은 토큰 2개를 눌러 가져와요.</p>
     </aside>
@@ -3227,6 +3232,11 @@ function rankBoardPlace(){
 function render(){var S=cur,fr=!!S&&(S!==sndLast||S.seq!==sndLastSeq);if(G==="splendor")spRender();else if(G==="rummi")rRender();else if(G==="davinci")vRender();else if(G==="uno")uRender();else if(G==="dalmuti")mRender();else if(G==="dobble")dRender();else hRender();scoreBannerRender(S);rankBoardRender(S);if(fr){sndLast=S;sndLastSeq=S.seq;sndEv(S)}}
 function gscr(){return G==="splendor"?"spgame":G==="rummi"?"rgame":G==="davinci"?"vgame":G==="uno"?"ugame":G==="dalmuti"?"mgame":G==="dobble"?"dgame":"game"}
 function doApply(seat,type,seq,sym){return G==="splendor"?spApply(cur,seat,type,seq,sym):G==="rummi"?rApply(cur,seat,type,sym):G==="davinci"?vApply(cur,seat,type,sym):G==="uno"?uApply(cur,seat,type,sym):G==="dalmuti"?mApply(cur,seat,type,sym):G==="dobble"?dApply(cur,seat,sym,seq):apply(cur,seat,type,seq)}
+function rulesHTML(g){
+  return g==="splendor"?SP_RULES:g==="rummi"?RRULES:g==="davinci"?VRULES:g==="uno"?URULES:g==="dalmuti"?MRULES:g==="dobble"
+    ?["가운데 카드와 내 카드에는 똑같은 기호가 딱 1개 있어요.","가장 먼저 찾으면 맞힌 카드가 내 카드 위에 쌓여요.","카드가 다 떨어지면 라운드가 끝나요.","카드를 가장 많이 모은 사람이 이겨요."].join("<br>")
+    :["카드에 같은 악기가 정확히 5개 보이면 종을 쳐요.","가장 먼저 친 사람이 바닥에 놓인 카드를 다 가져가요.","잘못 치면 다른 사람에게 카드를 한 장씩 줘요.","카드를 모두 모은 사람이 라운드를 이겨요.","<b>종류:</b> "+["🎻 현악기","🎺 금관악기",INS[2].s+" 목관악기","🥁 타악기","🎹 건반악기"].map(function(x){return '<span style="white-space:nowrap">'+x+'</span>'}).join(" · "),"카드를 모두 잃으면 즉시 탈락해요."].join("<br>");
+}
 function pickGame(g){
   G=g;setBgDeco(g);
   ["modes","bots","online","lobby"].forEach(function(id){var el=$(id);if(el)el.classList.toggle("t-splendor",g==="splendor")});
@@ -3234,10 +3244,8 @@ function pickGame(g){
   if($("rd2")&&$("rd2").parentNode)$("rd2").parentNode.style.display="";
   myEmoji="";try{localStorage.removeItem("myEmoji")}catch(e){}if(typeof renderEmoPick==="function")renderEmoPick();
   $("gtitle").textContent={dobble:"🎼 음악 기호 도블",dalmuti:"👑 음악가 달무티",uno:"🃏 도레미 우노",davinci:"🔎 건반 다빈치코드",rummi:"🎹 음계 루미큐브",splendor:"🎻 악보 스플렌더"}[g]||"🔔 악기 할리갈리";
-  $("grules").classList.toggle("uno-rules",g==="uno");
-  $("grules").innerHTML=g==="splendor"?SP_RULES:g==="rummi"?RRULES:g==="davinci"?VRULES:g==="uno"?URULES:g==="dalmuti"?MRULES:g==="dobble"
-    ?["가운데 카드와 내 카드에는 똑같은 기호가 딱 1개 있어요.","가장 먼저 찾으면 맞힌 카드가 내 카드 위에 쌓여요.","카드가 다 떨어지면 라운드가 끝나요.","카드를 가장 많이 모은 사람이 이겨요."].join("<br>")
-    :["카드에 같은 악기가 정확히 5개 보이면 종을 쳐요.","가장 먼저 친 사람이 바닥에 놓인 카드를 다 가져가요.","잘못 치면 다른 사람에게 카드를 한 장씩 줘요.","카드를 모두 모은 사람이 라운드를 이겨요.","<b>종류:</b> "+["🎻 현악기","🎺 금관악기",INS[2].s+" 목관악기","🥁 타악기","🎹 건반악기"].map(function(x){return '<span style="white-space:nowrap">'+x+'</span>'}).join(" · "),"카드를 모두 잃으면 즉시 탈락해요."].join("<br>");
+  $("grules").classList.toggle("uno-rules",g==="uno");$("grules").classList.toggle("sp-rules",g==="splendor");
+  $("grules").innerHTML=rulesHTML(g);
   show("modes");
 }
 var rounds=3;
@@ -4742,7 +4750,7 @@ document.addEventListener("click",function(e){
 var spSelectedCard=null;
 var SP_COLORS=["#d84b4b","#3977c9","#429b65","#9860bb","#44424a"];
 var SP_NAMES=["리듬","가락","화성","형식","음색"],SP_ICONS=["🥁","🎼","🎹","🎵","🎻"];
-var SP_RULES="<b>재료 토큰 종류</b>: 리듬, 가락, 화성, 형식, 음색<br><b>고정 토큰</b>: 카드를 획득하면 카드에 기재된 색깔의 재료를 고정으로 획득해요.<br><b>뮤즈 토큰</b>: 원하는 재료 대신 사용할 수 있어요.<br><br><b>자신의 차례마다 1가지 행동을 할 수 있어요.</b><br>① 서로 다른 음악 재료 3개 가져오기(은행에 있는 종류만).<br>② 같은 음악 재료 2개 가져오기(은행에 해당 재료가 4개 이상일 때).<br>③ 악보 1장을 찜하고 뮤즈 토큰 1개 받기(최대 3장).<br>④ 카드를 획득하여 고정 토큰과 점수 얻기.<br><br>토큰은 뮤즈를 포함하여 최대 10개 보유할 수 있어요. 음악 거장은 조건을 충족하면 자동으로 점수를 획득해요. 누군가 15점을 넘으면 마지막 턴을 진행하고 가장 높은 점수가 최종 승리해요.";
+var SP_RULES="<b>재료 토큰 종류</b>: 리듬, 가락, 화성, 형식, 음색<br><b>고정 토큰</b>: 카드를 획득하면 카드에 기재된 색깔의 재료를 고정으로 획득해요.<br><b>뮤즈 토큰</b>: 원하는 재료 대신 사용할 수 있어요.<br><br><b>자신의 차례마다 1가지 행동을 할 수 있어요.</b><br>① 서로 다른 음악 재료 3개 가져오기.(은행에 있는 종류만)<br>② 같은 음악 재료 2개 가져오기.(은행에 해당 재료가 4개 이상일 때)<br>③ 악보 1장을 찜하고 뮤즈 토큰 1개 받기.(최대 3장)<br>④ 카드를 획득하여 고정 토큰과 점수 얻기.<br><br>토큰은 뮤즈를 포함하여 최대 10개 보유할 수 있어요.<br>토큰이 10개일 때, 원하는 토큰을 반납하고 교환할 수 있어요.<br>음악 거장은 조건을 충족하면 자동으로 점수를 획득해요.<br>누군가 15점을 넘으면 마지막 턴을 진행하고 가장 높은 점수가 최종 승리해요.";
 function spShuffle(a){return shuffle(a)}
 function spCard(id,lv){
  var pts=lv===0?(Math.random()<.82?0:1):lv===1?(Math.random()<.25?1:Math.random()<.72?2:3):(Math.random()<.25?3:Math.random()<.72?4:5);
@@ -4774,11 +4782,11 @@ function spPay(S,seat,card){var p=S.players[seat],used=[0,0,0,0,0],wild=0;for(va
 function spRefill(S,t){if(S.decks[t].length)S.market[t].push(S.decks[t].shift())}
 function spNobleCheck(S,seat){var p=S.players[seat],got=[];S.nobles.forEach(function(n,i){if(n.req.every(function(v,k){return p.bonus[k]>=v}))got.push(i)});if(got.length){var ix=got[0],n=S.nobles.splice(ix,1)[0];p.nobles.push(n);p.points+=n.pts;S.msg+=" · "+p.name+"에게 음악 거장 방문! +3점"}}
 function spEndTurn(S,seat){var n=S.names.length;S.turn=(seat+1)%n;S.seq++;if(S.finalSeat!=null&&S.turn===S.finalSeat){S.over=true;var order=S.players.map(function(x,i){return i}).sort(function(a,b){return S.players[b].points-S.players[a].points||a-b}),pos=0,ri,rpts,rj;S.wins=S.wins||S.names.map(function(){return 0});S.rr=[];while(pos<order.length){rpts=S.players[order[pos]].points;for(rj=pos;rj<order.length&&S.players[order[rj]].points===rpts;rj++);for(ri=pos;ri<rj;ri++){S.wins[order[ri]]+=uPts(pos);S.rr.push({i:order[ri],rank:pos+1,pts:uPts(pos)})}pos=rj}S.final=!(S.total>S.round);var max=Math.max.apply(null,S.players.map(function(p){return p.points}));var winners=S.players.map(function(p,i){return p.points===max?i:-1}).filter(function(i){return i>=0});S.msg=(S.final?"🏆 게임 종료! ":"🏁 라운드 종료! ")+winners.map(function(i){return S.names[i]}).join(", ")+" 승리 · "+max+"점";S.kind="ok"}else if(!S.over)S.msg=S.names[S.turn]+" 차례"}
-function spApply(S,seat,type,seq,sym){if(!S||S.over||seat!==S.turn||seq!==S.seq)return false;var p=S.players[seat],tot=spTotal(p),i;
+function spApply(S,seat,type,seq,sym){if(!S||S.over||seat!==S.turn||seq!==S.seq)return false;var p=S.players[seat],tot=spTotal(p),i;if(type==="pass"){if(tot<10||spCanSwap(S,p))return false;spEndTurn(S,seat);return true}if(type==="swap"){var g=sym&&sym.give,tk=sym&&sym.take;if(p.mustReturn||tot<10||!Array.isArray(g)||!Array.isArray(tk)||!g.length||g.length>3||g.length!==tk.length||!spSwapTakeOk(S,tk))return false;var have=p.tokens.slice();if(!g.every(function(c){return c>=0&&c<5&&have[c]-->0})||!tk.every(function(c){return c>=0&&c<5&&S.bank[c]>0&&g.indexOf(c)<0}))return false;g.forEach(function(c){p.tokens[c]--;S.bank[c]++});tk.forEach(function(c){p.tokens[c]++;S.bank[c]--});S.selected=[];spEndTurn(S,seat);return true}
  if(p.mustReturn>0){if(type!=="return"||!sym||p.tokens[sym.c]<=0)return false;p.tokens[sym.c]--;S.bank[sym.c]++;p.mustReturn--;if(!p.mustReturn)spEndTurn(S,seat);else{S.seq++;S.msg="토큰을 "+p.mustReturn+"개 더 반납해요."}return true}
- if(type==="take3"){var arr=Array.isArray(sym)?sym:[];if(arr.length!==Math.min(3,S.bank.slice(0,5).filter(function(v){return v>0}).length)||arr.length>3||new Set(arr).size!==arr.length||arr.some(function(c){return c<0||c>4||S.bank[c]<=0}))return false;arr.forEach(function(c){p.tokens[c]++;S.bank[c]--});S.selected=[];p.mustReturn=Math.max(0,spTotal(p)-10);if(p.mustReturn){S.seq++;S.msg="보유 토큰이 10개를 넘었어요. "+p.mustReturn+"개를 반납해요."}else spEndTurn(S,seat);return true}
- if(type==="take2"){i=+sym;if(i<0||i>4||S.bank[i]<4)return false;p.tokens[i]+=2;S.bank[i]-=2;S.selected=[];p.mustReturn=Math.max(0,spTotal(p)-10);if(p.mustReturn){S.seq++;S.msg="보유 토큰이 10개를 넘었어요. "+p.mustReturn+"개를 반납해요."}else spEndTurn(S,seat);return true}
- if(type==="reserve"){var t=sym&&sym.t,k=sym&&sym.k;if(t==null||k==null||!S.market[t]||!S.market[t][k]||p.reserved.length>=3)return false;var card=S.market[t].splice(k,1)[0];p.reserved.push(card);spRefill(S,t);if(S.bank[5]>0){p.tokens[5]++;S.bank[5]--}p.mustReturn=Math.max(0,spTotal(p)-10);if(p.mustReturn){S.seq++;S.msg="예약 완료! 토큰 "+p.mustReturn+"개를 반납해요."}else spEndTurn(S,seat);return true}
+ if(type==="take3"){var arr=(Array.isArray(sym)?sym:[]).slice(0,Math.max(0,10-tot));if(!arr.length||arr.length!==Math.min(3,10-tot,S.bank.slice(0,5).filter(function(v){return v>0}).length)||arr.length>3||new Set(arr).size!==arr.length||arr.some(function(c){return c<0||c>4||S.bank[c]<=0}))return false;arr.forEach(function(c){p.tokens[c]++;S.bank[c]--});S.selected=[];p.mustReturn=Math.max(0,spTotal(p)-10);if(p.mustReturn){S.seq++;S.msg="보유 토큰이 10개를 넘었어요. "+p.mustReturn+"개를 반납해요."}else spEndTurn(S,seat);return true}
+ if(type==="take2"){i=+sym;if(i<0||i>4||S.bank[i]<4||tot>8)return false;p.tokens[i]+=2;S.bank[i]-=2;S.selected=[];p.mustReturn=Math.max(0,spTotal(p)-10);if(p.mustReturn){S.seq++;S.msg="보유 토큰이 10개를 넘었어요. "+p.mustReturn+"개를 반납해요."}else spEndTurn(S,seat);return true}
+ if(type==="reserve"){var t=sym&&sym.t,k=sym&&sym.k;if(t==null||k==null||!S.market[t]||!S.market[t][k]||p.reserved.length>=3)return false;var card=S.market[t].splice(k,1)[0];p.reserved.push(card);spRefill(S,t);if(S.bank[5]>0&&spTotal(p)<10){p.tokens[5]++;S.bank[5]--}p.mustReturn=Math.max(0,spTotal(p)-10);if(p.mustReturn){S.seq++;S.msg="예약 완료! 토큰 "+p.mustReturn+"개를 반납해요."}else spEndTurn(S,seat);return true}
  if(type==="buy"){var card2=null,source=sym&&sym.src;if(source==="market"){t=sym.t;k=sym.k;card2=S.market[t]&&S.market[t][k]}else if(source==="reserved"){k=sym.k;card2=p.reserved[k]}if(!card2||!spCanPay(S,seat,card2)||!spPay(S,seat,card2))return false;if(source==="market"){S.market[t].splice(k,1);spRefill(S,t)}else p.reserved.splice(k,1);p.cards.push(card2);p.bonus[card2.bonus]++;p.points+=card2.pts;S.msg=SP_NAMES[card2.bonus]+" 고정 토큰 획득! "+(card2.pts?"+"+card2.pts+"점":"카드 획득");spNobleCheck(S,seat);if(p.points>=15&&S.finalSeat==null){S.finalSeat=S.startSeat;S.msg+=" · 15점 달성! 마지막 차례를 진행해요."}spEndTurn(S,seat);return true}
  return false}
 function spCostHTML(card){return card.cost.map(function(n,i){return n?'<span><i style="background:'+SP_COLORS[i]+'"> </i>'+n+'</span>':''}).join("")||'<span>무료</span>'}
@@ -4793,15 +4801,15 @@ if(spSelectedCard){var arr=spSelectedCard.src==='reserved'?p.reserved:S.market[s
  var panel='';
   $("spcontrols").innerHTML=panel;
  $("spplayers").innerHTML='<h3>👥 플레이어 현황</h3>'+S.players.map(function(q,i){return i===mySeat?'':'<div class="sp-player '+(S.turn===i&&!S.over?'active':'')+'"><div class="sp-player-name"><b>'+esc(q.name)+'</b><div class="sp-player-fixed">'+q.bonus.map(function(v,k){return v>0?'<i style="background:'+SP_COLORS[k]+'">'+v+'</i>':''}).join('')+'</div><strong>★ '+q.points+'점</strong></div><div class="sp-player-tokens">'+q.tokens.map(function(v,k){return '<span><i style="background:'+(k===5?'#d5a72c':SP_COLORS[k])+'">'+(k===5?'🧚':SP_ICONS[k])+'</i>'+v+'</span>'}).join('')+'</div></div>'}).join('');
- if(S.over){$("spcontrols").innerHTML='<div class="sp-status">'+S.msg+'</div><button onclick="location.reload()">처음으로</button>';$("spcontrols").style.display='block'}else{$("spcontrols").style.display=spSelectedCard&&mine?'block':'none'}}
+ if(S.over){$("spcontrols").innerHTML='<div class="sp-status">'+S.msg+'</div><button onclick="location.reload()">처음으로</button>';$("spcontrols").style.display='block'}else{$("spcontrols").style.display='none'}}
 function spBankTap(i){spToggle(i)}
-function spSelectionReady(){if(!cur||cur.turn!==mySeat||cur.players[mySeat].mustReturn)return false;var a=cur.selected||[],types=cur.bank.slice(0,5).filter(function(v){return v>0}).length,need=Math.min(3,types);if(a.length===2&&a[0]===a[1])return cur.bank[a[0]]>=4;if(a.length!==need||new Set(a).size!==a.length)return false;return a.every(function(v){return v>=0&&v<5&&cur.bank[v]>0})}
-function spToggle(i){if(!cur||cur.turn!==mySeat||cur.players[mySeat].mustReturn||i<0||i>4||cur.bank[i]<=0)return;var a=cur.selected||[],k=a.indexOf(i);if(k>=0){if(a.length===1&&cur.bank[i]>=4)a.push(i);else a.splice(k,1)}else if(a.length<3&&!(a.length===2&&a[0]===a[1]))a.push(i);cur.selected=a;spRender()}
+function spSelectionReady(){if(!cur||cur.turn!==mySeat||cur.players[mySeat].mustReturn)return false;var a=cur.selected||[],types=cur.bank.slice(0,5).filter(function(v){return v>0}).length,need=Math.min(3,types,10-spTotal(cur.players[mySeat]));if(a.length===2&&a[0]===a[1])return cur.bank[a[0]]>=4&&spTotal(cur.players[mySeat])<=8;if(!a.length)return false;if(a.length!==need||new Set(a).size!==a.length)return false;return a.every(function(v){return v>=0&&v<5&&cur.bank[v]>0})}
+function spToggle(i){if(!cur||cur.turn!==mySeat||cur.players[mySeat].mustReturn||i<0||i>4||cur.bank[i]<=0)return;var a=cur.selected||[],k=a.indexOf(i);if(k>=0){if(a.length===1&&cur.bank[i]>=4&&spTotal(cur.players[mySeat])<=8)a.push(i);else a.splice(k,1)}else if(a.length<Math.min(3,10-spTotal(cur.players[mySeat]))&&!(a.length===2&&a[0]===a[1]))a.push(i);cur.selected=a;spRender()}
 function spConfirmTake(){if(!spSelectionReady())return;var a=(cur.selected||[]).slice();if(a.length===2&&a[0]===a[1]){cur.selected=[];myAct('take2',a[0]);return}cur.selected=[];myAct('take3',a)}
 function spTakeTwo(i){myAct('take2',i)}function spClearSelected(){spSelectedCard=null;spRender()}function spReserve(t,k){spSelectedCard=null;myAct('reserve',{t:t,k:k})}function spBuy(src,t,k){spSelectedCard=null;myAct('buy',{src:src,t:t,k:k})}function spReturn(c){myAct('return',{c:c})}
 function spBot(S,seat){var p=S.players[seat],best=null,bscore=-999;if(p.mustReturn){var ix0=0;for(var z0=1;z0<6;z0++)if(p.tokens[z0]>p.tokens[ix0])ix0=z0;return["return",{c:ix0}]};for(var t=0;t<3;t++)S.market[t].forEach(function(c,k){if(spCanPay(S,seat,c)){var cost=c.cost.reduce(function(a,v,i){return a+Math.max(0,v-p.bonus[i]-p.tokens[i])},0);var sc=c.pts*5-cost*1.3+(p.bonus[c.bonus]===0?1:0);if(sc>bscore){bscore=sc;best=["buy",{src:"market",t:t,k:k}]}}});p.reserved.forEach(function(c,k){if(spCanPay(S,seat,c)){var sc=c.pts*5+2;if(sc>bscore){bscore=sc;best=["buy",{src:"reserved",t:0,k:k}]}}});if(best)return best;
  if(p.reserved.length<3&&S.bank[5]>0){var reserve=null,rs=-1;for(t=0;t<3;t++)S.market[t].forEach(function(c,k){var need=c.cost.reduce(function(a,v,i){return a+Math.max(0,v-p.bonus[i]-p.tokens[i])},0);var sc=c.pts*2-need;if(sc>rs){rs=sc;reserve={t:t,k:k}}});if(reserve&&rs>3)return["reserve",reserve]}
- var picks=[];for(var j=0;j<5;j++)if(S.bank[j]>0)picks.push(j);picks.sort(function(a,b){var va=0,vb=0;S.market.forEach(function(row){row.forEach(function(c){va+=Math.max(0,c.cost[a]-p.bonus[a]-p.tokens[a]);vb+=Math.max(0,c.cost[b]-p.bonus[b]-p.tokens[b])})});return vb-va});if(picks.length>=3)return["take3",picks.slice(0,3)];for(j=0;j<5;j++)if(S.bank[j]>=4)return["take2",j];if(picks.length)return["take3",picks.slice(0,Math.min(3,picks.length))];return["reserve",{t:0,k:0}]}
+ var picks=[];for(var j=0;j<5;j++)if(S.bank[j]>0)picks.push(j);picks.sort(function(a,b){var va=0,vb=0;S.market.forEach(function(row){row.forEach(function(c){va+=Math.max(0,c.cost[a]-p.bonus[a]-p.tokens[a]);vb+=Math.max(0,c.cost[b]-p.bonus[b]-p.tokens[b])})});return vb-va});var room=10-spTotal(p);if(picks.length&&room>0)return["take3",picks.slice(0,Math.min(3,room,picks.length))];if(p.reserved.length<3)for(t=0;t<3;t++)if(S.market[t].length)return["reserve",{t:t,k:0}];for(var x=0;x<5;x++)for(var y=0;y<5;y++)if(x!==y&&p.tokens[x]>0&&S.bank[y]>0)return["swap",{give:[x],take:[y]}];return["pass",0]}
 function spTick(){var S=cur;if(!S||S.over||S.turn===mySeat)return;var seq=S.seq;timers.push(setTimeout(function(){if(cur&&cur.seq===seq&&!cur.over&&cur.turn!==mySeat){var a=spBot(cur,cur.turn);localAct(cur.turn,a[0],a[1])}},[1900,1400,1000][level]+Math.random()*500))}
 function spNextRound(){var S=cur;spSelectedCard=null;cur=spNew(S.names,S);if(mode==="host"){room.state=cur;pushRoom()}render();if(mode==="local")tick();else if(mode==="host")onlineBotTick()}
 function startSpBots(){var names=[myName()].concat(botNames(nBots));cur=spNew(names);cur.total=rounds;mode="local";mySeat=0;lastSeq=-1;show("spgame");render();tick()}
@@ -5493,6 +5501,11 @@ function spFitBanners(){
   window.addEventListener("resize",spFitBanners);
 })();
 </script>
+<style id="sp-swap-compact">
+/* 토큰 교환/차례 넘기기 버튼은 작게. 토큰이 10개면 가져올 수 없으므로 '선택 확정'은 숨겨 배너 아래가 잘리지 않게 함 */
+html body #spgame .sp-bank #spswapbtn,html body #spgame .sp-bank #sppass{display:block!important;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0 auto 6px!important;padding:3px 8px!important;font-size:11px!important;line-height:1.3!important;border-radius:8px!important;white-space:nowrap!important}
+html body #spgame .sp-bank:has(#spswapbtn) .sp-bank-confirm,html body #spgame .sp-bank:has(#sppass) .sp-bank-confirm{display:none!important}
+</style>
 <style id="sp-noble-gap">
 /* 스플렌더: 음악 거장 카드 폭을 살짝 줄이고 간격 주기 (배너 너비는 그대로) */
 html body #spgame .sp-noble-area .sp-nobles{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:8px!important}
@@ -5538,6 +5551,114 @@ html body #spgame .sp-side .sp-me{flex:0 0 auto!important;height:auto!important;
 .deco.gdeco.rtile{width:48px;height:62px;display:flex;align-items:center;justify-content:center;font-size:27px!important;font-weight:900;background:#fffaf0;border:2px solid #dcc9a3;border-radius:10px;box-shadow:0 5px 0 #c9b286;text-shadow:none}
 .deco.gdeco.rtile.t0{color:#d8433b}.deco.gdeco.rtile.t1{color:#2f73c9}.deco.gdeco.rtile.t2{color:#2f9460}.deco.gdeco.rtile.t3{color:#33333d}
 </style>
+<script>
+/* 토큰 10개: 반납한 개수만큼 다른 색으로 교환 (한 번에 최대 3개, 차례 1번 사용) */
+function spCanSwap(S,p){
+  for(var x=0;x<5;x++)for(var y=0;y<5;y++)if(x!==y&&p.tokens[x]>0&&S.bank[y]>0)return true;
+  return false;
+}
+/* 받을 토큰: 서로 다른 색(최대 3개) 또는 같은 색 2개(은행에 4개 이상일 때) */
+function spSwapTakeOk(S,tk){
+  if(tk.length===2&&tk[0]===tk[1])return S.bank[tk[0]]>=4;
+  return new Set(tk).size===tk.length;
+}
+function spSwapOpen(){
+  var give=[],take=[],p=cur.players[mySeat],seq=cur.seq,box=document.createElement("div");
+  box.id="spswap";
+  box.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center";
+  document.body.appendChild(box);
+  function count(a,i){return a.filter(function(v){return v===i}).length}
+  function el(tag,css,text){var e=document.createElement(tag);e.style.cssText=css;if(text!=null)e.textContent=text;return e}
+  function token(i,label,picked,off,fn){
+    var b=el("button","all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:3px;width:44px;cursor:"+(off?"default":"pointer")+";opacity:"+(off?.3:1));
+    b.type="button";b.disabled=off;b.onclick=fn;b.title=SP_NAMES[i];
+    var f=el("span","position:relative;box-sizing:border-box;width:40px;height:40px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 2px 5px #0004;background:"+SP_COLORS[i]+(picked?";outline:3px solid #e8ac20":""),SP_ICONS[i]);
+    if(picked)f.appendChild(el("i","position:absolute;top:-6px;right:-7px;width:17px;height:17px;border-radius:50%;background:#9b5ac7;color:#fff;font:900 11px/17px sans-serif;text-align:center",picked));
+    b.appendChild(f);b.appendChild(el("span","font-size:12px;font-weight:800;line-height:1",label));
+    return b;
+  }
+  function action(label,main,off,fn){
+    var b=el("button","all:unset;cursor:"+(off?"default":"pointer")+";padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;border:2px solid "+(main?"#8f58b5":"#ddd")+";background:"+(main?"#8f58b5":"#fff")+";color:"+(main?"#fff":"#4a3426")+";opacity:"+(off?.4:1),label);
+    b.type="button";b.disabled=off;b.onclick=fn;
+    return b;
+  }
+  function draw(){
+    box.innerHTML="";
+    var c=el("div","background:#fffaf0;color:#4a3426;border-radius:16px;padding:12px 14px;width:min(92vw,290px);text-align:center");
+    function title(t){c.appendChild(el("div","font-size:13px;font-weight:800;margin:4px 0 8px",t))}
+    function row(){var r=el("div","display:flex;justify-content:center;gap:8px;margin-bottom:10px");c.appendChild(r);return r}
+    title("① 반납할 토큰 (최대 3개)");
+    var r1=row();
+    [0,1,2,3,4].forEach(function(i){
+      var n=count(give,i);
+      r1.appendChild(token(i,p.tokens[i],n,!p.tokens[i],function(){
+        if(n<p.tokens[i]&&give.length<3)give.push(i);else give=give.filter(function(v){return v!==i});
+        take=[];draw();
+      }));
+    });
+    title("② 교환할 토큰 (같은색 2개 or 다른색 3개)");
+    var r2=row();
+    [0,1,2,3,4].forEach(function(i){
+      var n=count(take,i);
+      r2.appendChild(token(i,cur.bank[i],n,!give.length||cur.bank[i]<=0||give.indexOf(i)>=0,function(){
+        if(n===1&&give.length===2&&take.length===1&&cur.bank[i]>=4)take.push(i);
+        else if(n)take=take.filter(function(v){return v!==i});
+        else if(take.length<give.length)take.push(i);
+        draw();
+      }));
+    });
+    var r3=row();r3.style.marginBottom="0";
+    r3.appendChild(action("교환하기",true,!give.length||take.length!==give.length||!spSwapTakeOk(cur,take),function(){box.remove();if(cur.seq===seq)myAct("swap",{give:give,take:take})}));
+    r3.appendChild(action("취소",false,false,function(){box.remove()}));
+    box.appendChild(c);
+  }
+  draw();
+}
+(function(){
+  var r=spRender;
+  spRender=function(){
+    r.apply(this,arguments);
+    ["sppass","spswapbtn","spswap"].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
+    if(!cur||cur.over||cur.turn!==mySeat)return;
+    var p=cur.players[mySeat];if(spTotal(p)<10||p.mustReturn)return;
+    var swap=spCanSwap(cur,p),all=p.reserved.concat(cur.market[0],cur.market[1],cur.market[2]);
+    if(!swap&&(p.reserved.length<3||all.some(function(c){return spCanPay(cur,mySeat,c)})))return;
+    var b=document.createElement("button");b.id=swap?"spswapbtn":"sppass";b.textContent=swap?"🔄 토큰 교환":"⏭ 차례 넘기기";
+    b.onclick=swap?spSwapOpen:function(){b.remove();myAct("pass",0)};
+    var bank=document.getElementById("spbank");bank.parentNode.insertBefore(b,bank);
+  };
+})();
+</script>
+<script>
+/* 안내 글이 길어지면 점수판을 그만큼 아래로 내려 겹치지 않게 */
+(function(){
+  var st=document.getElementById("sbStatus"),sc=document.getElementById("scoreboard");
+  if(!st||!sc)return;
+  function place(){
+    sc.style.removeProperty("margin-top");
+    var a=st.getBoundingClientRect(),b=sc.getBoundingClientRect();
+    if(!a.height||!b.height||a.right<=b.left||a.left>=b.right)return;
+    var d=a.bottom+8-b.top;
+    if(d>0)sc.style.setProperty("margin-top",((parseFloat(getComputedStyle(sc).marginTop)||0)+d)+"px","important");
+  }
+  var later=function(){requestAnimationFrame(place)};
+  new MutationObserver(later).observe(st,{childList:true,subtree:true,characterData:true,attributes:true});
+  new MutationObserver(later).observe(sc,{childList:true});
+  if(window.ResizeObserver)new ResizeObserver(later).observe(st);
+  window.addEventListener("resize",later);later();
+})();
+</script>
+<script id="rulebtn-js">
+function ruleOpen(){var body=document.getElementById("rulepop-body"),t=document.createElement("div");t.className="stage t-"+(G||"halli");t.hidden=true;document.body.appendChild(t);body.style.setProperty("--fr",getComputedStyle(t).getPropertyValue("--fr"));t.remove();body.innerHTML=rulesHTML(G);document.getElementById("rulepop").hidden=false}
+function ruleClose(){document.getElementById("rulepop").hidden=true}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")ruleClose()});
+/* 게임 화면이 보일 때만 📖 버튼 표시 */
+setInterval(function(){
+  var el=document.getElementById(gscr()),on=!!el&&el.getClientRects().length>0;
+  document.getElementById("rulebtn").hidden=!on;
+  if(!on)ruleClose();
+},300);
+</script>
 </body>
 </html>
 
